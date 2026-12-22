@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+root="$(cd "$(dirname "$0")" && pwd)"
+if command -v node >/dev/null; then
+    exec node "$root/tools/tk.cjs" "$@"
+fi
+exec node.exe "$(wslpath -w "$root/tools/tk.cjs")" "$@"

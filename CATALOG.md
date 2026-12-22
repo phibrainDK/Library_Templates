@@ -1,0 +1,99 @@
+# Plantillas de concurso
+
+Generado con tk sync. Cada cabecera contiene una plantilla reutilizable sin main. Usa tk deps para consultar el orden de inserción.
+
+## Grafos
+
+| Plantilla | Alias | Dependencias directas |
+|---|---|---|
+| [biparting_matching_one_custom_weight](Templates/biparting_matching_one_custom_weight.hpp) |  |  |
+| [dmst](Templates/dmst.hpp) |  |  |
+| [dynamic_bipartite_checking](Templates/dynamic_bipartite_checking.hpp) |  |  |
+| [extreme_sets_tree](Templates/extreme_sets_tree.hpp) |  |  |
+| [gomory_hu](Templates/gomory_hu.hpp) |  |  |
+| [mcmf](Templates/mcmf.hpp) |  | min_cost_max_flow |
+| [md_contraction_tree](Templates/md_contraction_tree.hpp) |  |  |
+| [min_cost_b_flow](Templates/min_cost_b_flow.hpp) | bflow | mcmf |
+| [min_cost_max_flow](Templates/min_cost_max_flow.hpp) |  |  |
+| [online_bridges](Templates/online_bridges.hpp) |  |  |
+| [push_relabel](Templates/push_relabel.hpp) |  |  |
+| [tree_interval_connectivity](Templates/tree_interval_connectivity.hpp) |  |  |
+
+## Matemáticas
+
+| Plantilla | Alias | Dependencias directas |
+|---|---|---|
+| [bostan_gaudry_schots](Templates/bostan_gaudry_schots.hpp) | bgs | fft |
+| [bostan_mori](Templates/bostan_mori.hpp) | bm | ntt_poly |
+| [dirichlet](Templates/dirichlet.hpp) |  |  |
+| [fft](Templates/fft.hpp) |  |  |
+| [fwht](Templates/fwht.hpp) |  |  |
+| [min_plus_convolution](Templates/min_plus_convolution.hpp) |  |  |
+| [multivariate_convolution](Templates/multivariate_convolution.hpp) |  | ntt_poly, fft |
+| [ntt_poly](Templates/ntt_poly.hpp) | ntt poly | fft |
+| [number_theory](Templates/number_theory.hpp) | nt crt |  |
+| [relaxed_convolution](Templates/relaxed_convolution.hpp) |  | ntt_poly |
+| [subset_convolution](Templates/subset_convolution.hpp) |  | fwht |
+
+## Árboles
+
+| Plantilla | Alias | Dependencias directas |
+|---|---|---|
+| [centroid_decomposition](Templates/centroid_decomposition.hpp) | cd centroid |  |
+| [sack_gen](Templates/sack_gen.hpp) |  |  |
+| [sack_light](Templates/sack_light.hpp) |  |  |
+| [sack_normal](Templates/sack_normal.hpp) |  |  |
+| [tree_hash](Templates/tree_hash.hpp) |  |  |
+
+## Geometría y DP
+
+| Plantilla | Alias | Dependencias directas |
+|---|---|---|
+| [cht_dynamic](Templates/cht_dynamic.hpp) |  |  |
+| [lichao](Templates/lichao.hpp) | li_chao |  |
+| [lichao_rollback](Templates/lichao_rollback.hpp) |  |  |
+| [lis_in_range](Templates/lis_in_range.hpp) |  |  |
+| [unit_monge_mul](Templates/unit_monge_mul.hpp) |  |  |
+| [welzl_mec](Templates/welzl_mec.hpp) | mec |  |
+
+## Estructuras
+
+| Plantilla | Alias | Dependencias directas |
+|---|---|---|
+| [fenwick_treap](Templates/fenwick_treap.hpp) |  |  |
+| [lazy](Templates/lazy.hpp) | seg_lazy lazy_propagation |  |
+| [lct](Templates/lct.hpp) |  |  |
+| [persistent_dynamic_seg](Templates/persistent_dynamic_seg.hpp) | pseg |  |
+| [rollback_dsu](Templates/rollback_dsu.hpp) | dsu_rollback dsu |  |
+| [rope_persistent](Templates/rope_persistent.hpp) |  |  |
+| [seg_beats](Templates/seg_beats.hpp) | beats |  |
+| [trie](Templates/trie.hpp) |  |  |
+| [trie_opt](Templates/trie_opt.hpp) |  |  |
+
+## Consultas
+
+| Plantilla | Alias | Dependencias directas |
+|---|---|---|
+| [mo](Templates/mo.hpp) |  |  |
+| [mo_on_tree](Templates/mo_on_tree.hpp) | motree |  |
+
+## Cadenas
+
+| Plantilla | Alias | Dependencias directas |
+|---|---|---|
+| [sa](Templates/sa.hpp) | suffix_array |  |
+
+## Dependencias
+
+~~~mermaid
+graph LR
+  mcmf --> min_cost_max_flow
+  min_cost_b_flow --> mcmf
+  bostan_gaudry_schots --> fft
+  bostan_mori --> ntt_poly
+  multivariate_convolution --> ntt_poly
+  multivariate_convolution --> fft
+  ntt_poly --> fft
+  relaxed_convolution --> ntt_poly
+  subset_convolution --> fwht
+~~~

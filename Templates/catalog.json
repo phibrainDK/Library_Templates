@@ -1,0 +1,36 @@
+{
+  "groups": {
+    "Estructuras": "lazy seg_beats rollback_dsu fenwick_treap persistent_dynamic_seg rope_persistent trie trie_opt lct",
+    "Grafos": "dmst gomory_hu push_relabel mcmf min_cost_b_flow online_bridges extreme_sets_tree md_contraction_tree tree_interval_connectivity dynamic_bipartite_checking biparting_matching_one_custom_weight min_cost_max_flow",
+    "Árboles": "centroid_decomposition tree_hash sack_gen sack_light sack_normal",
+    "Cadenas": "sa",
+    "Matemáticas": "number_theory dirichlet fft ntt_poly fwht bostan_mori bostan_gaudry_schots subset_convolution multivariate_convolution relaxed_convolution min_plus_convolution",
+    "Geometría y DP": "welzl_mec cht_dynamic lichao lichao_rollback lis_in_range unit_monge_mul",
+    "Consultas": "mo mo_on_tree"
+  },
+  "aliases": {
+    "lazy": "seg_lazy lazy_propagation",
+    "seg_beats": "beats",
+    "rollback_dsu": "dsu_rollback dsu",
+    "centroid_decomposition": "cd centroid",
+    "number_theory": "nt crt",
+    "ntt_poly": "ntt poly",
+    "bostan_gaudry_schots": "bgs",
+    "bostan_mori": "bm",
+    "sa": "suffix_array",
+    "lichao": "li_chao",
+    "min_cost_b_flow": "bflow",
+    "persistent_dynamic_seg": "pseg",
+    "welzl_mec": "mec",
+    "mo_on_tree": "motree"
+  },
+  "extra": {},
+  "rename": {
+    "lichao_rollback": {
+      "NEG": "lichao_neg"
+    },
+    "cht_dynamic": {
+      "INF": "line_inf"
+    }
+  }
+}

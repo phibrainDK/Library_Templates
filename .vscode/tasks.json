@@ -1,0 +1,51 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "tk: insertar plantilla",
+            "type": "process",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/tools/tk.cjs",
+                "${input:plantilla}",
+                "${file}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "runOptions": {
+                "reevaluateOnRerun": true
+            }
+        },
+        {
+            "label": "tk: lazy",
+            "type": "process",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/tools/tk.cjs",
+                "lazy",
+                "${file}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "runOptions": {
+                "reevaluateOnRerun": true
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "plantilla",
+            "type": "promptString",
+            "description": "Plantillas para el archivo activo (ej. lazy dsu, fft, nt, ntt)",
+            "default": "lazy"
+        }
+    ]
+}
