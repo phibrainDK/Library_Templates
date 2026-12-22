@@ -1,0 +1,116 @@
+800 Hash map: associative_array
+800 Prefix sums: static_range_sum
+1200 Ordered set: double_ended_priority_queue predecessor_problem
+1200 Fenwick tree: point_add_range_sum
+1200 RMQ: staticrmq
+1200 DSU: unionfind
+1200 Binary search: static_range_frequency
+1200 Dijkstra: shortest_path
+1200 Tree diameter: tree_diameter
+1200 Kruskal: minimum_spanning_tree
+1600 Monotonic stack: cartesian_tree
+1600 Cycle detection: cycle_detection cycle_detection_undirected
+1600 Eulerian trail: eulerian_trail_directed eulerian_trail_undirected
+1600 LCA: jump_on_tree lca
+1600 SCC: scc
+1600 Modular arithmetic: binomial_coefficient_prime_mod
+1600 DP: montmort_number_mod number_of_subsequences
+1600 Order statistics: ordered_set
+1600 Segment tree: point_set_range_composite
+1600 DSU with potentials: unionfind_with_potential
+1600 Euler tour: vertex_add_subtree_sum
+1600 Binary trie: set_xor_min
+1600 Bipartite matching: bipartitematching
+1600 Tree hashing: rooted_tree_isomorphism_classification
+1600 Convexity: min_plus_convolution_convex_convex
+2000 Low-link: biconnected_components two_edge_connected_components
+2000 Complement graph: connected_components_of_complement_graph
+2000 Two stacks: queue_operate_all_composite
+2000 Sieve: enumerate_primes
+2000 Sparse graphs: enumerate_triangles
+2000 Gaussian elimination: matrix_det
+2000 Persistent structures: persistent_queue persistent_unionfind
+2000 Lazy propagation: range_affine_point_get range_affine_range_sum
+2000 Range queries: point_set_range_frequency range_kth_smallest static_range_count_distinct
+2000 DSU with potentials: unionfind_with_potential_non_commutative_group
+2000 HLD: vertex_add_path_sum
+2000 Rerooting DP: tree_path_composite_sum
+2000 Miller-Rabin: primality_test
+2000 FWHT: bitwise_and_convolution bitwise_xor_convolution
+2000 NTT: convolution_mod
+2000 Li Chao tree: line_add_get_min
+2000 Sweep line: rectangle_sum
+2000 Implicit tree: range_reverse_range_sum
+2000 Segment tree: point_set_range_composite_large_array
+2400 Sweep line: area_of_union_of_rectangles
+2400 Assignment, Hungarian: assignment
+2400 Subset DP: chromatic_number
+2400 Convolution, CRT: convolution_mod_1000000007
+2400 Deque aggregation: deque_operate_all_composite
+2400 Implicit tree, Lazy propagation: dynamic_sequence_range_affine_range_sum
+2400 Pollard Rho: factorize
+2400 Berlekamp-Massey: find_linear_recurrence
+2400 Multiplicative transforms: gcd_convolution lcm_convolution
+2400 FPS, Newton iteration: inv_of_formal_power_series log_of_formal_power_series
+2400 Sparse FPS: exp_of_formal_power_series_sparse inv_of_formal_power_series_sparse log_of_formal_power_series_sparse pow_of_formal_power_series_sparse
+2400 Meet in the middle: maximum_independent_set
+2400 Convex optimization: min_plus_convolution_convex_arbitrary
+2400 Matrix-tree theorem: counting_spanning_tree_directed counting_spanning_tree_undirected
+2400 Partition DP: partition_function
+2400 Persistent segment tree: persistent_range_affine_range_sum
+2400 Offline 2D queries: point_add_rectangle_sum rectangle_add_point_get
+2400 NTT, Taylor shift: polynomial_taylor_shift
+2400 Primitive roots: primitive_root
+2400 NTT, Divide and conquer: product_of_polynomial_sequence
+2400 Lazy propagation: range_affine_range_sum_large_array range_set_range_composite
+2400 Li Chao tree: segment_add_get_min
+2400 Modular square root: sqrt_mod
+2400 Offline range queries: static_range_inversions_query static_range_mode_query
+2400 Stirling numbers, NTT: stirling_number_of_the_second_kind
+2400 Summatory totient: sum_of_totient_function
+2400 HLD, Segment tree: vertex_set_path_composite
+2800 FPS, Generating functions: bell_number exp_of_formal_power_series pow_of_formal_power_series sharp_p_subset_sum
+2800 Binomial coefficients, CRT: binomial_coefficient
+2800 FPS composition: composition_of_formal_power_series
+2800 NTT: convolution_mod_2_64 convolution_mod_large
+2800 BEST theorem: counting_eulerian_circuits
+2800 Prime counting: counting_primes
+2800 Polynomial division: division_of_polynomials
+2800 Dynamic connectivity: dynamic_graph_vertex_add_component_sum
+2800 Link-cut tree: dynamic_tree_vertex_add_path_sum dynamic_tree_vertex_set_path_composite
+2800 Fast factorial: factorial
+2800 Centroid decomposition, NTT: frequency_table_of_tree_distance
+2800 Blossom: general_matching
+2800 Min-plus convolution: min_plus_convolution_concave_arbitrary
+2800 Spanning trees: minimum_diameter_spanning_tree
+2800 Multiplicative convolution: mul_modp_convolution
+2800 Multipoint evaluation: multipoint_evaluation multipoint_evaluation_on_geometric_sequence
+2800 Polynomial interpolation: polynomial_interpolation polynomial_interpolation_on_geometric_sequence
+2800 q-Lucas theorem: q_binomial_coefficient_prime_mod
+2800 Segment tree beats: range_chmin_chmax_add_range_sum
+2800 Range parallel DSU: range_parallel_unionfind
+2800 Sparse determinant: sparse_matrix_det
+2800 FPS square root: sqrt_of_formal_power_series sqrt_of_formal_power_series_sparse
+2800 Graph ordering: st_numbering
+2800 Offline 2D queries: static_rectangle_add_rectangle_sum
+2800 Stirling numbers, FPS: stirling_number_of_the_first_kind stirling_number_of_the_first_kind_fixed_k stirling_number_of_the_second_kind_fixed_k
+2800 Subset convolution: subset_convolution
+2800 Centroid decomposition: vertex_add_range_contour_sum_on_tree vertex_get_range_contour_add_on_tree
+3200 FPS composition: composition_of_formal_power_series_large
+3200 Directed MST: directedmst
+3200 Dominator tree: dominatortree
+3200 Dynamic trees: dynamic_tree_subtree_add_subtree_sum dynamic_tree_vertex_add_subtree_sum
+3200 Polynomial factorization: factorization_of_polynomials polynomial_root_finding
+3200 Weighted blossom: general_weighted_matching
+3200 Dynamic minimum cut: global_minimum_cut_of_dynamic_star_augmented_graph
+3200 Incremental SCC: incremental_scc
+3200 K shortest walks: k_shortest_walk
+3200 Fast factorial: many_factorials
+3200 Min-cost flow: min_cost_b_flow
+3200 Multiplicative convolution: mul_mod2n_convolution
+3200 Range sorting: point_set_range_sort_range_composite
+3200 Dynamic tree DP: point_set_tree_path_composite_sum_fixed_root
+3200 Binomial prefix sums: prefix_sum_of_binomial_coefficient
+3200 Dynamic convex hull: range_linear_add_range_min
+3200 Range LIS: static_range_lis_query
+3200 Stirling numbers: stirling_number_of_the_first_kind_small_p_large_n stirling_number_of_the_second_kind_small_p_large_n

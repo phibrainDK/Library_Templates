@@ -47,6 +47,8 @@ El [historial por juez](Solutions/) separa los AC de las plantillas. Los comando
 
 En [Codeforces](Solutions/Codeforces/), cada carpeta corresponde al rating del problema. Por ejemplo, [3000](Solutions/Codeforces/3000/) contiene el índice de ese nivel. En la copia local, las fuentes siguen el formato `Solutions/Codeforces/3000/150E - Freezing with Style - 390870906.cpp`.
 
+[Yosupo](Solutions/Yosupo/) conserva el índice por temas y los envíos de cada problema. Los rangos son estimaciones personales de la dificultad de implementar una solución desde cero. Usa `make find Yosupo 2400`, `make find Yosupo NTT` o `make find Yosupo q_binomial`. Las [técnicas y estimaciones](tools/yosupo-levels.txt) se agrupan por límite inferior. Los problemas nuevos quedan en `Sin rating` hasta clasificarlos.
+
 [SPOJ](Solutions/SPOJ/) usa rangos estimados de 400 puntos y etiquetas de técnicas. Prueba `make find SPOJ 2400`, `make find SPOJ HLD` o `make find SPOJ GSS`. La clasificación es provisional y se puede editar en [spoj-levels.txt](tools/spoj-levels.txt). Cada línea agrupa códigos que comparten el límite inferior del rango y las etiquetas. Los nuevos problemas sin clasificar aparecen en `Sin rating`.
 
 [AtCoder](Solutions/AtCoder/) usa la dificultad estimada de AtCoder Problems en intervalos de 400 puntos. Usa `make find AtCoder 2000` para consultar el rango 2000–2399. Los problemas sin estimación aparecen en `Sin rating`.

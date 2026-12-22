@@ -29,6 +29,7 @@ module.exports = function search(root, query) {
             if (!links.length || !links[0][2].startsWith('https://')) continue
             counts.set(judge, (counts.get(judge) || 0) + 1)
             const [,label,url] = links[0]
+            if (judge === 'Yosupo') rating = row.split('|')[2].trim()
             const submissions = links.filter(l => /^(AC |OK |Envío)/.test(l[1]))
             const paths = submissions.map(l => files.get(judge+'/'+l[1].split(' ')[1]))
             if (!judge) {
@@ -44,7 +45,7 @@ module.exports = function search(root, query) {
             const scoped = judge && query.startsWith(prefix)
             const term = scoped ? query.slice(prefix.length) : query
             if (scoped && /^\d{3,4}$/.test(term)) {
-                if (rating.split('-')[0] !== term) continue
+                if (rating.split(/[-+]/)[0] !== term) continue
             } else if (!(heading+' '+row).toLowerCase().includes(term)) continue
             console.log(heading, label.trim(), url)
             for (const [,title,link] of submissions) console.log(title, link)

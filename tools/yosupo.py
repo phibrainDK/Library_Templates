@@ -62,9 +62,33 @@ def submissions():
             raise ValueError('Paginación incompleta. Se conserva el último índice.')
 
 
+def load_levels():
+    levels = {}
+    for line in (ROOT/'tools/yosupo-levels.txt').read_text(encoding='utf8').splitlines():
+        key,names = line.split(': ')
+        start,technique = key.split(' ',1)
+        low = int(start)
+        if low not in range(800,3201,400):
+            raise ValueError('Rango inválido: '+start)
+        group = '3200+' if low == 3200 else f'{low}-{low+399}'
+        for name in names.split():
+            if name in levels:
+                raise ValueError('Problema repetido: '+name)
+            levels[name] = group,technique
+    return levels
+
+
+LEVELS = load_levels()
+
+
+def level(name):
+    return LEVELS.get(name, ('Sin rating','Por clasificar'))
+
+
 def local_file(row):
     ext = EXT.get(row['lang'],'txt')
-    return OUT / 'sources' / row['problem_name'] / (str(row['id']) + '.' + ext)
+    name = row['problem_name']
+    return OUT / level(name)[0] / name / (str(row['id']) + '.' + ext)
 
 
 def download(rows):
@@ -121,24 +145,49 @@ def render(rows):
     mapping.write_text(json.dumps(active,sort_keys=True,indent=2) + '\n')
     md = ['# Library Checker · Yosupo', '',
           f'[{ACCOUNT}](https://judge.yosupo.jp/user/{ACCOUNT}) · **{len(active)} problemas resueltos** · **{len(rows)} envíos AC**', '',
-          'Cada fila agrupa los envíos aceptados de un problema. La fecha corresponde al último AC en hora de Bogotá. Los enlaces llevan al juez.', '',
-          '| Tema | Problemas | Envíos AC |', '|---|---:|---:|']
+          'Rangos aproximados según la técnica, las restricciones y el esfuerzo de implementación desde cero. Son estimaciones personales. La técnica indica una vía de solución posible.', '',
+          '## Por dificultad estimada', '', '| Rango | Problemas | Envíos AC |', '|---|---:|---:|']
+    buckets = defaultdict(list)
+    for topic,items in groups.items():
+        for name,solves in items.items():
+            group,technique = level(name)
+            buckets[group].append((topic,name,technique,solves))
+    def order(group):
+        return int(group.split('-')[0].rstrip('+')) if group!='Sin rating' else -1
+
+    def cells(name,solves):
+        title = re.sub(r'[|\[\]<>\r\n]', ' ', solves[0]['problem_title']).strip()
+        problem = f'[{title}](https://judge.yosupo.jp/problem/{name})'
+        links = ' · '.join(f"[AC {s['id']}](https://judge.yosupo.jp/submission/{s['id']})" for s in solves)
+        return problem, f'{date(solves[0])} | {links}'
+
+    for group in sorted(buckets,key=order,reverse=True):
+        items = buckets[group]
+        path = group.replace(' ','%20')+'/README.md'
+        md.append(f'| [{group}]({path}) | {len(items)} | {sum(len(i[3]) for i in items)} |')
+        page = ['# Yosupo · '+group, '', '[Todos los rangos](../README.md) · Dificultad estimada', '',
+                '| Problema | Tema | Técnica sugerida | Último AC | Envíos |','|---|---|---|---|---|']
+        for topic,name,technique,solves in sorted(items):
+            problem,tail = cells(name,solves)
+            page.append(f'| {problem} | {topic} | {technique} | {tail} |')
+        (OUT/group).mkdir(exist_ok=True)
+        (OUT/group/'README.md').write_text('\n'.join(page)+'\n')
+    md.extend(['','## Por tema','','| Tema | Problemas | Envíos AC |', '|---|---:|---:|'])
     for group, items in sorted(groups.items()):
         md.append(f'| [{group}](#{group.lower().replace(" ","-")}) | {len(items)} | {sum(map(len,items.values()))} |')
     months = Counter(date(r)[:7] for r in rows if r.get('submission_time'))
-    md.extend(['','## Actividad','','| Mes | Envíos AC |','|---|---:|'])
+    md.extend(['','## Actividad','','Fechas en hora de Bogotá.','','| Mes | Envíos AC |','|---|---:|'])
     for month in sorted(months,reverse=True):
         md.append(f'| {month} | {months[month]} |')
     missing = len(rows)-sum(months.values())
     if missing:
         md.append(f'| Sin fecha en la API | {missing} |')
     for group, items in sorted(groups.items()):
-        md.extend(['','## '+group,'','| Problema | Último AC | Envíos |','|---|---|---|'])
-        for name, solves in items.items():
-            latest = solves[0]
-            title = re.sub(r'[|\[\]<>\r\n]', ' ', latest['problem_title'])
-            links = ' · '.join('[AC ' + str(s['id']) + '](https://judge.yosupo.jp/submission/' + str(s['id']) + ')' for s in solves)
-            md.append(f'| [{title}](https://judge.yosupo.jp/problem/{name}) | {date(latest)} | {links} |')
+        md.extend(['','## '+group,'','| Problema | Rango estimado | Técnica sugerida | Último AC | Envíos |','|---|---|---|---|---|'])
+        for name in sorted(items,key=lambda n:(-order(level(n)[0]),n)):
+            rating,technique = level(name)
+            problem,tail = cells(name,items[name])
+            md.append(f'| {problem} | {rating} | {technique} | {tail} |')
     (OUT / 'README.md').write_text('\n'.join(md) + '\n')
     print(sum(local_file(r).is_file() for r in rows),'fuentes en local')
 
