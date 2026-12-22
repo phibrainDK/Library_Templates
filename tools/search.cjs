@@ -20,9 +20,9 @@ module.exports = function search(root, query) {
         local.push('## ' + name, '')
         let rating = ''
         for (const row of fs.readFileSync(index,'utf8').split('\n')) {
-            if (judge === 'Codeforces' && row.startsWith('## Rating ')) {
-                rating = row.slice(10).trim()
-                local.push('', '### Rating ' + rating, '')
+            if (['Codeforces','CodeChef'].includes(judge) && (row.startsWith('## Rating ') || row === '## Sin rating')) {
+                rating = row.replace(/^## (Rating )?/, '').trim()
+                local.push('', '#'+row, '')
             }
             if (!row.startsWith('| [')) continue
             const links = [...row.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)]

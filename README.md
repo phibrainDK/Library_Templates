@@ -47,12 +47,16 @@ El [historial por juez](Solutions/) separa los AC de las plantillas. Los comando
 
 En [Codeforces](Solutions/Codeforces/), cada carpeta corresponde al rating del problema. Por ejemplo, [3000](Solutions/Codeforces/3000/) contiene el índice de ese nivel. En la copia local, las fuentes siguen el formato `Solutions/Codeforces/3000/150E - Freezing with Style - 390870906.cpp`.
 
+[CodeChef](Solutions/CodeChef/) agrupa las soluciones en intervalos de 100 puntos. Usa `make find CodeChef 1500` para consultar el intervalo 1500–1599 o `make find INCMEX` para buscar por código. El índice usa los metadatos locales de `Lab/local/chef-meta.json`.
+
 ### Copias locales de AtCoder y SPOJ
 
 1. Usa `make atcoder` para obtener el historial de phibrain. Para SPOJ guarda el historial en texto plano en `../spoj.txt`, junto a la carpeta del repositorio.
 2. Ejecuta `make export-ac`. En `chrome://extensions` activa el modo de desarrollador y carga la carpeta descomprimida `Lab/local/export-ac`. Si ya estaba instalada, pulsa **Recargar**.
 3. Desde el perfil del juez con sesión iniciada abre **AC locales · phibrain** y pulsa **Iniciar descarga**. Deja abierta la pestaña. El panel permite guardar un JSON parcial si se interrumpe el proceso.
 4. Ejecuta `make import-ac` tras descargar el JSON. El importador comprueba el ID contra el historial AC y prepara la lista pendiente para la siguiente descarga. Se busca una fuente por problema, empezando por el AC más reciente.
+
+Para importar un envío individual de SPOJ, abre su ID en el historial y guarda únicamente el texto de la fuente como `spoj-26155937.txt` en Descargas, sustituyendo el número por el ID correspondiente. Ejecuta `make import-ac`. Si el juez deniega el acceso, deja la descarga en pausa.
 
 `make ac` formatea, compila y ejecuta tu propio `Work/ac.cpp` con la entrada `in`. También funcionan `make cf`, `make main` y el nombre de cualquier otro archivo de trabajo. En una copia nueva crea primero el archivo con `make new P=ac`. Usa `FMT=0` para omitir el formateo o `make build P=ac` para compilar sin ejecutar. Consulta [Lab](Lab/README.md) para generar casos y comparar soluciones.
 

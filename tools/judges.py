@@ -66,6 +66,16 @@ def load_spoj(file):
     (DATA/'spoj-ac.json').write_text(json.dumps(list(unique.values())))
 
 
+def downloads(base, judge):
+    for file in base.glob(judge.lower()+'-phibrain-ac*.json'):
+        yield from json.loads(file.read_text())
+    if judge == 'SPOJ':
+        for file in base.glob('spoj-*.txt'):
+            match = re.fullmatch(r'spoj-([0-9]+)\.txt', file.name)
+            if match:
+                yield dict(id=match[1], source=file.read_text(encoding='utf-8-sig'))
+
+
 def import_sources(judge, records):
     if not records:
         return
@@ -76,23 +86,22 @@ def import_sources(judge, records):
     home = next((p.parent for p in ROOT.parents if p.name == 'Desktop'), Path.home())
     folders = [Path(arg) for arg in sys.argv[1:] if not arg.startswith('--')]
     for base in folders or [home/'Downloads']:
-        for file in base.glob(judge.lower()+'-phibrain-ac*.json'):
-            for row in json.loads(file.read_text()):
-                pid = str(row['id'])
-                if pid not in records:
-                    raise ValueError('Envío ausente en el historial AC: '+pid)
-                code,lang = records[pid]
-                ext = 'cpp' if re.search(r'cpp|c\+\+',lang,re.I) else 'py' if re.search(r'py',lang,re.I) else 'txt'
-                dest = out/(code+'-'+pid+'.'+ext)
-                src = row['source']
-                if not isinstance(src,str) or not src.strip() or re.match(r'\s*<(?:!doctype|html)',src,re.I):
-                    raise ValueError('Respuesta no válida para '+pid)
-                out.mkdir(exist_ok=True,parents=True)
-                if dest.exists():
-                    if dest.read_bytes()!=src.encode():
-                        raise ValueError('Se conserva la versión local de '+pid)
-                else:
-                    dest.write_bytes(src.encode())
+        for row in downloads(base, judge):
+            pid = str(row['id'])
+            if pid not in records:
+                raise ValueError('Envío ausente en el historial AC: '+pid)
+            code,lang = records[pid]
+            ext = 'cpp' if re.search(r'cpp|c\+\+',lang,re.I) else 'py' if re.search(r'py',lang,re.I) else 'txt'
+            dest = out/(code+'-'+pid+'.'+ext)
+            src = row['source']
+            if not isinstance(src,str) or not src.strip() or re.match(r'\s*<(?:!doctype|html)',src,re.I):
+                raise ValueError('Respuesta no válida para '+pid)
+            out.mkdir(exist_ok=True,parents=True)
+            if dest.exists():
+                if dest.read_bytes()!=src.encode():
+                    raise ValueError('Se conserva la versión local de '+pid)
+            else:
+                dest.write_bytes(src.encode())
     folder = DATA/'export-ac'
     if folder.is_dir():
         newest = {}
@@ -108,6 +117,56 @@ def import_sources(judge, records):
                 newest[code]['contest'] = contests[pid]
         (folder/(judge.lower()+'.json')).write_text(json.dumps(list(newest.values())))
     print(judge,'fuentes locales:',sum(1 for p in out.glob('*') if p.is_file()))
+
+
+def codechef(rows):
+    meta = read('chef-meta.json') if (DATA/'chef-meta.json').exists() else {}
+    folder = ROOT/'Solutions/CodeChef'
+    sources = {p.stem:p for p in (folder/'sources').glob('*') if p.is_file()}
+    groups = defaultdict(list)
+    problems = defaultdict(list)
+    for code,_,url,num,link in rows:
+        if not re.fullmatch(r'[A-Za-z0-9_-]+',code) or not str(num).isdigit():
+            raise ValueError('ID inválido')
+        problems[code].append((int(num),url,link))
+    if not problems:
+        return
+    for code,items in sorted(problems.items()):
+        info = meta.get(code,{})
+        rating = int(info.get('rating',0))
+        start = rating // 100 * 100
+        group = f'{start}-{start+99}' if rating > 0 else 'Sin rating'
+        title = re.sub(r'[\[\]|<>\n\r]', ' ', info.get('title','')).strip()
+        _,url,_ = max(items)
+        links = ' · '.join(f'[AC {num}]({link})' for num,_,link in sorted(items,reverse=True))
+        label = (code+' '+title).strip()
+        groups[group].append((rating, f'| [{label}]({url}) | {rating or "—"} | {links} |'))
+        name = re.sub(r'[^\w .+-]+',' ',title).strip()[:90] or code
+        dest = folder/group
+        dest.mkdir(exist_ok=True,parents=True)
+        for num,_,_ in items:
+            src = sources.get(f'{code}-{num}')
+            if src:
+                target = dest/f'{code} - {name} - {num}{src.suffix}'
+                if target.exists() and target.read_bytes()!=src.read_bytes():
+                    raise ValueError('Se conserva la fuente local de '+code)
+                if not target.exists():
+                    shutil.copyfile(src,target)
+    md = ['# CodeChef · '+USER,'',f'**{len(problems)} problemas** · **{len(rows)} envíos AC**','',
+          'Dificultad del [catálogo de CodeChef](https://www.codechef.com/practice). Se agrupan los problemas por intervalos de 100 puntos. Sin rating indica que no se encontró una dificultad positiva.','',
+          '| Dificultad | Problemas |','|---|---:|']
+    ordered = sorted(groups,key=lambda g:max(r for r,_ in groups[g]),reverse=True)
+    for group in ordered:
+        md.append(f'| [{group}]({group.replace(" ","%20")}/README.md) | {len(groups[group])} |')
+    for group in ordered:
+        table = ['| Problema | Dificultad | Envíos aceptados |','|---|---:|---|']
+        table.extend(row for _,row in sorted(groups[group],key=lambda pair:-pair[0]))
+        heading = 'Rating '+group if group!='Sin rating' else group
+        md.extend(['','## '+heading,'',*table])
+        page = ['# CodeChef · '+group,'','[Todos los niveles](../README.md)','',*table]
+        (folder/group/'README.md').write_text('\n'.join(page)+'\n')
+    (folder/'README.md').write_text('\n'.join(md)+'\n')
+    print('CodeChef',len(problems),'problemas',len(rows),'AC')
 
 
 def render(judge,rows,note):
@@ -171,4 +230,4 @@ if __name__=='__main__':
             if not re.fullmatch('/(?:[A-Za-z0-9_-]+/)?problems/'+re.escape(r['code']),r['path']):
                 raise ValueError('Problema inválido')
             out.append((r['code'],'','https://www.codechef.com'+r['path'],r['id'],'https://www.codechef.com/viewsolution/'+str(r['id'])))
-        render('CodeChef',out,'Solo se incluyen los envíos con veredicto `accepted` comprobado en el [historial de phibrain](https://www.codechef.com/users/phibrain).')
+        codechef(out)
