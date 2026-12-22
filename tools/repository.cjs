@@ -29,8 +29,8 @@ function sync(root, dir, lib) {
     const matches = new Map()
     const cf = path.join(root,"Solutions","Codeforces")
     if (fs.existsSync(cf)) for (const file of fs.readdirSync(cf,{recursive:true})) {
-        const m = path.basename(file).match(/^(\d+[A-Z]\d*)-\d+\.cpp$/)
-        if (m) matches.set(m[1],"Solutions/Codeforces/"+file.split(path.sep).join("/"))
+        const m = path.basename(file).match(/^(\d+[A-Z]\d*)(?: - .+ - |-)\d+\.(?:cpp|py|js)$/)
+        if (m) matches.set(m[1],"Solutions/Codeforces/"+encodeURI(file.split(path.sep).join("/")))
     }
     const md = ['# Problemas vinculados', '', 'Enlaces encontrados en los ejemplos. Veredictos sin verificar. Las [soluciones aceptadas](Solutions/README.md) se registran por separado.', '', '| Problema | Referencia | Otro envío AC del mismo problema |', '|---|---|---|']
     for (const dir of ['Problems/Review']) {

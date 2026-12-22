@@ -6,7 +6,7 @@ module.exports = function search(root, query) {
     const files = new Map()
     for (const file of fs.readdirSync(dir, {recursive:true})) {
         const rel = file.split(path.sep).join('/')
-        const match = rel.match(/^(.*?)\/.*?[-/](\d+)\.\w+$/)
+        const match = rel.match(/^(.*?)\/.*?[-/] ?(\d+)\.\w+$/)
         if (!match) continue
         const judge = match[1] === 'Historical' ? 'Codeforces' : match[1]
         files.set(judge + '/' + match[2], rel)
@@ -18,7 +18,12 @@ module.exports = function search(root, query) {
         if (!fs.existsSync(index)) continue
         const name = judge || 'Nuevas soluciones'
         local.push('## ' + name, '')
+        let rating = ''
         for (const row of fs.readFileSync(index,'utf8').split('\n')) {
+            if (judge === 'Codeforces' && row.startsWith('## Rating ')) {
+                rating = row.slice(10).trim()
+                local.push('', '### Rating ' + rating, '')
+            }
             if (!row.startsWith('| [')) continue
             const links = [...row.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)]
             if (!links.length || !links[0][2].startsWith('https://')) continue
@@ -31,10 +36,11 @@ module.exports = function search(root, query) {
                 if (/^[\w.-]+\/[\w-]+\.cpp$/.test(rel) && !rel.startsWith('.') && fs.existsSync(path.join(dir,rel))) paths.push(rel)
             }
             const present = paths.filter(Boolean)
-            const refs = present.map(rel => '['+path.basename(rel)+']('+rel+')')
+            const refs = present.map(rel => '['+path.basename(rel)+']('+encodeURI(rel)+')')
             local.push('- ['+label.trim()+']('+url+') · '+(refs.join(' · ') || 'Solo enlace'))
-            if (!query || !(name+' '+row).toLowerCase().includes(query)) continue
-            console.log(name, label.trim(), url)
+            const heading = rating ? name+' '+rating : name
+            if (!query || !(heading+' '+row).toLowerCase().includes(query)) continue
+            console.log(heading, label.trim(), url)
             for (const [,title,link] of submissions) console.log(title, link)
             for (const rel of present) console.log(path.relative(process.cwd(),path.join(dir,rel)).split(path.sep).join('/'))
             if (!present.length) console.log('Solo enlace')

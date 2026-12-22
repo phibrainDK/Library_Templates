@@ -2,24 +2,26 @@
 
 **754 problemas** con un envío individual aceptado. Ordenados por dificultad del problema. Se excluyen los envíos de equipo y los problemas sin rating.
 
-| Rating | Problemas |
-|---|---:|
-| [3500](#rating-3500) | 6 |
-| [3400](#rating-3400) | 5 |
-| [3300](#rating-3300) | 6 |
-| [3200](#rating-3200) | 8 |
-| [3100](#rating-3100) | 13 |
-| [3000](#rating-3000) | 22 |
-| [2900](#rating-2900) | 21 |
-| [2800](#rating-2800) | 25 |
-| [2700](#rating-2700) | 38 |
-| [2600](#rating-2600) | 42 |
-| [2500](#rating-2500) | 65 |
-| [2400](#rating-2400) | 84 |
-| [2300](#rating-2300) | 95 |
-| [2200](#rating-2200) | 104 |
-| [2100](#rating-2100) | 108 |
-| [2000](#rating-2000) | 112 |
+Cada carpeta agrupa los problemas de un rating. Los enlaces OK llevan al envío en Codeforces. Las fuentes se guardan únicamente en local.
+
+| Rating | Problemas | Acumulado ≥ rating |
+|---|---:|---:|
+| [3500](3500/README.md) | 6 | 6 |
+| [3400](3400/README.md) | 5 | 11 |
+| [3300](3300/README.md) | 6 | 17 |
+| [3200](3200/README.md) | 8 | 25 |
+| [3100](3100/README.md) | 13 | 38 |
+| [3000](3000/README.md) | 22 | 60 |
+| [2900](2900/README.md) | 21 | 81 |
+| [2800](2800/README.md) | 25 | 106 |
+| [2700](2700/README.md) | 38 | 144 |
+| [2600](2600/README.md) | 42 | 186 |
+| [2500](2500/README.md) | 65 | 251 |
+| [2400](2400/README.md) | 84 | 335 |
+| [2300](2300/README.md) | 95 | 430 |
+| [2200](2200/README.md) | 104 | 534 |
+| [2100](2100/README.md) | 108 | 642 |
+| [2000](2000/README.md) | 112 | 754 |
 
 ## Rating 3500
 

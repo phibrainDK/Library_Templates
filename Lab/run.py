@@ -152,6 +152,7 @@ make reset [P=cf]                   Respaldar y restaurar la base (por defecto m
 make new P=ronda T=ntt              Crear Work/ronda.cpp
 make list | make deps ntt           Catálogo y dependencias
 make find 914F                      Buscar un AC local
+make find Codeforces 2400           Listar los AC de ese rating
 make import-ac [DIR=/ruta]          Importar JSON de AtCoder y SPOJ
 make export-ac                      Preparar la extensión local para Chrome
 make atcoder | make yosupo          Actualizar el historial del juez

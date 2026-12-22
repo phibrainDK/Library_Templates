@@ -13,7 +13,7 @@ for (const file of files) {
     for (const s of JSON.parse(fs.readFileSync(file,'utf8'))) {
         if (s.verdict !== 'OK' || s.author?.members?.length !== 1 || s.author.members[0].handle.toLowerCase() !== handle) continue
         if (!Number.isSafeInteger(s.id) || !Number.isSafeInteger(s.contestId) || !/^[A-Za-z0-9]+$/.test(s.problem.index)) continue
-        if (!(s.problem.rating >= 2000)) continue
+        if (!Number.isSafeInteger(s.problem.rating) || s.problem.rating < 2000) continue
         const id = s.contestId + s.problem.index
         const old = best.get(id)
         const src = s.source || ''
@@ -28,19 +28,18 @@ if (!best.size) fail('No hay envíos individuales aceptados en los datos locales
 const groups = new Map()
 let own = 0, historical = 0, skipped = 0
 for (const [pid,{s,rank,src}] of [...best].sort((a,b) => a[1].s.contestId-b[1].s.contestId || a[0].localeCompare(b[0]))) {
-    const bucket = Math.floor(s.contestId/100)*100
     const segment = s.contestId >= 100000 ? 'gym' : 'contest'
     const url = 'https://codeforces.com/' + segment + '/' + s.contestId
     const ext = rank >= 2 ? 'cpp' : /python|pypy/i.test(s.programmingLanguage) ? 'py' : s.programmingLanguage === 'JavaScript' ? 'js' : ''
     const matched = rank === 3
-    const family = matched ? 'Codeforces' : 'Historical'
-    const group = family + '/' + bucket
+    const group = 'Codeforces/' + s.problem.rating
     if (!groups.has(s.problem.rating)) groups.set(s.problem.rating,[])
     let code = 'Solo enlace'
     if (src && ext && !/PRIVATE KEY|cookie\s*[:=]|authorization:|api[_-]?(?:key|secret)|github_pat_|ghp_|C:\\Users|\/home\//i.test(src)) {
         const folder = path.join(root,'Solutions',group)
         fs.mkdirSync(folder,{recursive:true})
-        const file = pid + '-' + s.id + '.' + ext
+        const name = s.problem.name.replace(/[^\p{L}\p{N} ._+-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,90)
+        const file = [pid, name || 'Problem', s.id].join(' - ') + '.' + ext
         const dst = path.join(folder, file)
         if (!fs.existsSync(dst)) fs.writeFileSync(dst,src,{flag:'wx'})
         else if (fs.readFileSync(dst,'utf8') !== src) fail('Código editado localmente: ' + dst)
@@ -60,11 +59,21 @@ function index(file, lines) {
 }
 const md = ['# Codeforces · 2000+', '',
     '**'+best.size+' problemas** con un envío individual aceptado. Ordenados por dificultad del problema. Se excluyen los envíos de equipo y los problemas sin rating.', '',
-    '| Rating | Problemas |','|---|---:|']
+    'Cada carpeta agrupa los problemas de un rating. Los enlaces OK llevan al envío en Codeforces. Las fuentes se guardan únicamente en local.', '',
+    '| Rating | Problemas | Acumulado ≥ rating |','|---|---:|---:|']
 const ratings=[...groups.keys()].sort((a,b)=>b-a)
-for (const rating of ratings) md.push('| ['+rating+'](#rating-'+rating+') | '+groups.get(rating).length+' |')
+let total = 0
 for (const rating of ratings) {
-    md.push('','## Rating '+rating,'','| Problema | Lenguaje | Envío |','|---|---|---|',...groups.get(rating))
+    const count = groups.get(rating).length
+    total += count
+    md.push('| ['+rating+']('+rating+'/README.md) | '+count+' | '+total+' |')
+}
+for (const rating of ratings) {
+    const rows = groups.get(rating)
+    const table = ['| Problema | Lenguaje | Envío |','|---|---|---|',...rows]
+    md.push('','## Rating '+rating,'',...table)
+    index(path.join(root,'Solutions/Codeforces',String(rating),'README.md'),
+        ['# Codeforces · '+rating,'','[Todos los ratings](../README.md) · '+rows.length+' problemas','',...table])
 }
 index(path.join(root,'Solutions/Codeforces/README.md'),md)
 console.log({problems:best.size, own, historical, skipped})

@@ -36,12 +36,16 @@ Guarda los cambios del editor antes de usar `make reset`. Reemplaza el contenido
 | `make reset P=cf T=lazy` | Reinicia cf.cpp e inserta lazy con sus dependencias |
 | `make lazy P=cf` | Añade lazy al código actual |
 | `make find q_binomial` | Busca por título, código o ID de envío en los índices |
+| `make find Codeforces 2400` | Lista los AC de rating 2400 con sus rutas locales |
+| `make find 150E` | Localiza el problema por su ID e indica el rating |
 | `make sync` | Actualiza el catálogo y el índice local de fuentes |
 | `make yosupo` | Actualiza los AC de phibrain mediante la API de Library Checker |
 | `make atcoder` | Actualiza el historial desde AtCoder Problems e importa descargas locales |
 | `make import-ac` | Lee el historial local y los JSON de AtCoder y SPOJ en Descargas. Admite `DIR=/ruta` |
 
 El [historial por juez](Solutions/) separa los AC de las plantillas. Los comandos de importación y búsqueda funcionan sin publicar cambios en Git.
+
+En [Codeforces](Solutions/Codeforces/), cada carpeta corresponde al rating del problema. Por ejemplo, [3000](Solutions/Codeforces/3000/) contiene el índice de ese nivel. En la copia local, las fuentes siguen el formato `Solutions/Codeforces/3000/150E - Freezing with Style - 390870906.cpp`.
 
 ### Copias locales de AtCoder y SPOJ
 
