@@ -1,0 +1,204 @@
+800 Binary search: BSEARCH1
+800 Difference array: ADARAIN
+800 Factorials: FCTRL2
+800 GCD: DB001 GCD2 GDCOFTI
+800 Implementation: ABA12A AE00 CDRSANJ CLTZ CMIYC FALTAENV GGD PROBLEM
+800 Math: MATHLOVE SAMER08F
+800 Modular arithmetic: LASTDIG
+800 Probability: CODECODE
+800 Sorting: AMR10G
+800 Stack: CMG
+800 Strings: IITKWPCJ NPC2015A
+1200 Arithmetic: SINEGGS THREENUMBERS TOHU
+1200 Big integers: SQRROOT
+1200 Binary search: FUNFACT
+1200 Bipartite graph: BUGLIFE
+1200 Bit manipulation: FRND MAXXOR
+1200 DFS: CONGRAPH IMPER
+1200 DFS, Trees: PT07Y PT07Z
+1200 Difference array: UPDATEIT
+1200 Dijkstra: EZDIJKST TRVCOST
+1200 Divisor sum: DIVSUM
+1200 DP: ACODE
+1200 Factorials: FCTRL
+1200 Factorization: ANARC09C COMDIV
+1200 Fenwick tree: FENTREE
+1200 Geometry: BRI FAKETSP
+1200 Greedy: MAX_NUM SEUG
+1200 LCA: LLCA
+1200 Logarithms: FACVSPOW
+1200 Modular arithmetic: DIVISION INCPOWK LCPCP2 NPC2015D ZSUM
+1200 Ordered set: MINSTOCK
+1200 Precomputation: TIP1
+1200 Prefix sums: AFS SGIFT
+1200 Primality: AU12 PAGAIN PRIME1
+1200 Probability: GUESS002
+1200 Range queries: ADAPLANT
+1200 RMQ: RMQSQ RPLN THRBL
+1200 Selection: KSMALL
+1200 Sieve: AMR11E APS CUBEFR FACTCG2 FRNDAM HNUMBERS NGIRL
+1200 Sliding window: ARRAYSUB
+1200 Sorting: ADAFRIEN DALTSUM DEFKIN
+1600 0-1 BFS: KATHTHI
+1600 BFS: AVCHESS
+1600 Big integers: POP3
+1600 Binary search: ADACUT FIBPOL FRQPRIME FUNNUMS ODDDIV VECTAR8
+1600 Binary search, Occurrences: KTH_INDEX
+1600 Bit manipulation: NOVICE63
+1600 Combinatorics: KOPC12B
+1600 Counting: LCPC11B
+1600 Dijkstra: ADATRIP SHPATH
+1600 Divisor count: IAPCR2D
+1600 DP, Bitmask: ASSIGN LINEUP
+1600 DP, LCS: ADASEQEN
+1600 Euler totient: DCEPCA03 ETF INVPHI
+1600 Factorization: FACT0 PSYCHOT PTIME
+1600 Factorization, Legendre: BDOI16B
+1600 Fermat, Factorials: BORING
+1600 Fibonacci: FRS2 POWERPHI
+1600 Game theory: ADAGAME4 DCEPC14G
+1600 GCD: HG
+1600 GCD, Factorization: ADAGCD
+1600 GCD, Fibonacci: VGCD
+1600 Geometric progression: GP1
+1600 Greedy: WEIGHT
+1600 Hashing: ADACLEAN
+1600 Inclusion-exclusion: EASYMATH
+1600 KMP: ADAPET
+1600 Lazy propagation: HORRIBLE LITE
+1600 LCA: LCA
+1600 Legendre, Factorization: GCPC11A
+1600 Linear algebra: DETER3
+1600 Matrix exponentiation: FIBEZ FIBOSUM FLIB PIBO SEQAGAIN
+1600 Meet in the middle: SUMFOUR
+1600 Miller-Rabin: NUB04
+1600 Modular arithmetic: POWERUP
+1600 Number theory: ABA12D CHGROOM DAYOUT2C DCEPC505 FCDC GCDS GCDSQF KPEQU KPOWERSUM MAIN111 MAIN12B MB1 MINNUM NWERC11B OPMODULO PAIRSUM PRADIPSUM PYTRIP2 SAS002 SEQ6 SQRMINSUM SUMMATION WPC5I
+1600 Order statistics: ADACROP COUNT1IT ORDERSET RMID
+1600 Ordered set: ADAFIELD
+1600 Permutations: ADADIGIT
+1600 Primality: BSPRIME
+1600 Prime counting: CPRIME
+1600 Segment tree: AKVQLD03 BGSHOOT BRCKTS KGSS
+1600 Segment tree, Inversions: BUBBLESORT CODESPTB DCEPC206 INVCNT
+1600 Segment tree, Maximum subarray: GSS1
+1600 Segmented sieve: PRINT
+1600 Sets: NWERC11A
+1600 Sieve: BREAKING DIV DIV2 KPRIMES2 POLCONST PRIMES2 TDPRIMES TWINP TWINP2
+1600 Stack: TREEDEGREE
+1600 Strings: SUFEQPRE
+1600 Tree diameter: TWOPATHS
+1600 Tree DP: PT07X
+1600 Trie: ADAINDEX
+1600 Z algorithm: NHAY
+2000 2D range queries: MATSUM
+2000 Aho-Corasick: SUB_PROB
+2000 Bipartite matching: ADAPLNTS MATCHING
+2000 Convex hull: BSHEEP
+2000 Coordinate compression, Lazy propagation: POSTERS
+2000 Digit counting: DIGCNT
+2000 Digits: SQUA_REV
+2000 Dijkstra: SAMER08A
+2000 DP: BORW NAGAY
+2000 DP, Bitmask: HIST2
+2000 DP, Segment tree: INCSEQ
+2000 Euler totient: DCEPC12G ETFD GCDEX LCMSUM NAJPWG
+2000 Euler tour, Segment tree: PLNDTREE
+2000 Factorials: FCTRL4
+2000 Factorization: FACT1 FACTDIV
+2000 FFT: POLYMUL
+2000 FFT, Big integers: MUL VFMUL
+2000 Fibonacci: FIBOSQRT
+2000 Game theory, Grundy: ADAFIMBR
+2000 Geometry: TETRA
+2000 Grundy: VECTAR11
+2000 HLD, Segment tree: QTREE
+2000 Implicit tree: ADALIST RANGESUM TWIST
+2000 Inclusion-exclusion: KPRIMESB NFACTOR
+2000 Inversions: TRIPINV
+2000 Lazy propagation: IOPC1207 MULTQ3 RRANGE SEGSQRSS
+2000 Lazy propagation, Sieve: CNTPRIME
+2000 LCA, Binary lifting: QTREE2
+2000 LCA, Tree queries: DISQUERY DRTREE
+2000 LIS: DOSA
+2000 Matrix exponentiation: INS17M NACCI POWFIB SPP
+2000 Meet in the middle: LAGRANGE
+2000 Merge sort tree: KQUERY KQUERYO
+2000 Miller-Rabin: PON POP1 POP2
+2000 Minimal rotation: MINMOVE
+2000 Mo: ADANUM CPAIR2 DCEPCA09 FREQ2 FREQUENT KDOMINO
+2000 Mobius inversion: NOSQ SQFREE
+2000 Modular arithmetic: AGS
+2000 Monotonic queue: ADASQR BDOI16A
+2000 Monotonic stack: DIFERENC
+2000 Number theory: CNTDO EASYFACT IITD4 IITKWPCF IITKWPCM IITKWPCQ INDIPROG
+2000 Offline queries, Distinct values: DQUERY
+2000 Order statistics: ADAAPHID ALLIN1 KOILINE ORDERS QUE1 QUE2
+2000 Ordered set: NAJ0001
+2000 Palindromes: MSUBSTR
+2000 Parsing: ARTHEVAL QUILT
+2000 Persistent segment tree: CNTINDX
+2000 Prefix sums: MATRIX
+2000 Prefix XOR, Counting: SUBXOR
+2000 Range queries: OVISLARSUM PARSUMS QUERYIT
+2000 SCC: TOUR
+2000 Segment tree: ADAGF EC_DIVS GSS3 GSS4 IITWPC4D LARSUBP LGLOVE MON2012 MOZPWS NDS NITT8 RACETIME SAS001 SUMSUM
+2000 Sieve: MMFLPDIV PRIME PRIMPERM SNGPG UCI2009B
+2000 Strings: NBIN NG0FRCTN
+2000 Suffix array, LCP: DISUBSTR LCS SUBST1
+2000 Tree DP: RTREE
+2000 Tree DP, Rerooting: ADASALES
+2000 XOR basis: XMAX
+2400 Bridges, Articulation points: POLQUERY
+2400 Centroid decomposition: QTREE5
+2400 Combinatorics: ASUMHARD BINSTIRL
+2400 CRT, Combinatorics: POWPOW
+2400 DSU rollback, Dynamic connectivity: DYNACON1
+2400 FFT, Inclusion-exclusion: TSUM
+2400 Fibonacci, Modular arithmetic: POWFIB2
+2400 Geometry: KITROB PARTPLNE
+2400 HLD: GRASSPLA MAXCHILDSUM
+2400 HLD, Segment tree: ADAAPPLE ADAORANG ADAPEAR BTCODE_G
+2400 Implicit tree: QMAX3VN SAMTWARR TAP2014K
+2400 Implicit tree, Lazy propagation: DCEPC11I
+2400 Implicit tree, LIS: CARDSHUF
+2400 Implicit tree, Maximum subarray: GSS6
+2400 Inclusion-exclusion: INTEGER1
+2400 Kirchhoff, Determinant: MSTS
+2400 Lazy propagation: PRMQUER
+2400 Matching, Divisibility: DIVREL
+2400 Matrix exponentiation: FIBHARD TETRAHRD
+2400 Merge sort tree: GIVEAWAY
+2400 Mo on trees: COT2
+2400 Mo with updates: HRSIAM XXXXXXXX
+2400 Mobius inversion: PGCD
+2400 Offline queries, Lazy propagation: GSS2
+2400 Order statistics: ILKQUERY ILKQUERY2
+2400 Parallel binary search: METEORS
+2400 Persistent segment tree: MKTHNUM PSEGTREE PT07J
+2400 Persistent segment tree, Lazy propagation: TTM
+2400 Persistent segment tree, LCA: COT GOT
+2400 Pollard Rho: DIVSUM2 FACT2
+2400 Prime counting: NTHPRIME PTRI PTRI2
+2400 Segment tree, DP: HMLIS
+2400 Segment tree, Maximum subarray: GSS5
+2400 Suffix array, LCP: ADASTRNG SUBLEX
+2400 Tree queries: ADAGRAFT ADATOMEL ADATREE
+2400 XOR: QN01
+2800 Centroid decomposition, Dynamic tree diameter: QTREE4
+2800 CRT, Combinatorics: POWPOW2
+2800 DSU rollback, Dynamic connectivity: DYNACON2
+2800 HLD, Lazy propagation: GSS7
+2800 Implicit tree: GSS8
+2800 Implicit tree, Hashing: STRLCP
+2800 Linear programming, Simplex: NECKLACE
+2800 Link-cut tree: QTREE6
+2800 Mo with updates: ADAFTBLL ADAUNIQ
+2800 NTT, Generating functions: ASUMEXTR
+2800 Persistent segment tree: ILKQUERYIII
+2800 Pisano period: DIVFIBS FRSKH FRSKT MNNITAR PISANO
+2800 Prime counting, Factorials: DIVFACT DIVFACT2 DIVFACT3
+3200 Fast factorial, Convolution: FACTMODP
+3200 Generating functions: ADAPANEL
+3200 Link-cut tree: QTREE7
+3200 Prime counting, Factorials: DIVFACT4

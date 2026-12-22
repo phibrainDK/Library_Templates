@@ -20,7 +20,7 @@ module.exports = function search(root, query) {
         local.push('## ' + name, '')
         let rating = ''
         for (const row of fs.readFileSync(index,'utf8').split('\n')) {
-            if (['Codeforces','CodeChef','AtCoder'].includes(judge) && (row.startsWith('## Rating ') || row === '## Sin rating')) {
+            if (judge && (row.startsWith('## Rating ') || row === '## Sin rating')) {
                 rating = row.replace(/^## (Rating )?/, '').trim()
                 local.push('', '#'+row, '')
             }
@@ -39,7 +39,13 @@ module.exports = function search(root, query) {
             const refs = present.map(rel => '['+path.basename(rel)+']('+encodeURI(rel)+')')
             local.push('- ['+label.trim()+']('+url+') · '+(refs.join(' · ') || 'Solo enlace'))
             const heading = rating ? name+' '+rating : name
-            if (!query || !(heading+' '+row).toLowerCase().includes(query)) continue
+            if (!query) continue
+            const prefix = judge.toLowerCase()+' '
+            const scoped = judge && query.startsWith(prefix)
+            const term = scoped ? query.slice(prefix.length) : query
+            if (scoped && /^\d{3,4}$/.test(term)) {
+                if (rating.split('-')[0] !== term) continue
+            } else if (!(heading+' '+row).toLowerCase().includes(term)) continue
             console.log(heading, label.trim(), url)
             for (const [,title,link] of submissions) console.log(title, link)
             for (const rel of present) console.log(path.relative(process.cwd(),path.join(dir,rel)).split(path.sep).join('/'))

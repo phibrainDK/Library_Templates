@@ -83,12 +83,13 @@ def downloads(base, judge):
 def import_sources(judge, records):
     if not records:
         return
-    out = DATA/'atcoder-sources' if judge=='AtCoder' else ROOT/'Solutions'/judge/'sources'
+    out = DATA/(judge.lower()+'-sources')
     for pid,(code,_) in records.items():
         if not re.fullmatch(r'[A-Za-z0-9_-]+',code) or not re.fullmatch(r'[0-9]+',pid):
             raise ValueError('ID incorrecto')
     home = next((p.parent for p in ROOT.parents if p.name == 'Desktop'), Path.home())
     folders = [Path(arg) for arg in sys.argv[1:] if not arg.startswith('--')]
+    imported = {}
     for base in folders or [home/'Downloads']:
         for row in downloads(base, judge):
             pid = str(row['id'])
@@ -100,6 +101,9 @@ def import_sources(judge, records):
             src = row['source']
             if not isinstance(src,str) or not src.strip() or re.match(r'\s*<(?:!doctype|html)',src,re.I):
                 raise ValueError('Respuesta no válida para '+pid)
+            if imported.get(pid) == src:
+                continue
+            imported[pid] = src
             out.mkdir(exist_ok=True,parents=True)
             if dest.exists():
                 if dest.read_bytes()!=src.encode():
@@ -129,6 +133,18 @@ def atcoder_rating(value):
     return math.floor(adjusted + 0.5)
 
 
+def spoj_levels():
+    meta = {}
+    for line in (ROOT/'tools/spoj-levels.txt').read_text().splitlines():
+        key,codes = line.split(': ')
+        start,tags = key.split(' ',1)
+        for code in codes.split():
+            if code in meta or int(start) not in range(800,3201,400):
+                raise ValueError('Revisar clasificación de '+code)
+            meta[code] = dict(rating=int(start),title=tags)
+    return meta
+
+
 def rated_index(judge,rows):
     folder = ROOT/'Solutions'/judge
     if judge=='AtCoder':
@@ -138,6 +154,12 @@ def rated_index(judge,rows):
         source_dir = DATA/'atcoder-sources'
         width = 400
         note = 'Dificultad estimada por [AtCoder Problems](https://kenkoooo.com/atcoder/), en intervalos de 400 puntos. Sin rating agrupa los problemas sin estimación.'
+    elif judge=='SPOJ':
+        meta = spoj_levels()
+        source_dir = DATA/'spoj-sources'
+        width = 400
+        note = ('Estimación personal provisional en rangos de 400 puntos, según la técnica y la complejidad de las soluciones. '
+                'SPOJ no asigna estos ratings. Cada ID enlaza al historial del problema para phibrain.')
     else:
         meta = read('chef-meta.json') if (DATA/'chef-meta.json').exists() else {}
         source_dir = folder/'sources'
@@ -162,8 +184,11 @@ def rated_index(judge,rows):
         _,url,_ = max(items)
         links = ' · '.join(f'[AC {num}]({link})' for num,_,link in sorted(items,reverse=True))
         label = (code+' '+title).strip()
-        groups[group].append((rating, f'| [{label}]({url}) | {rating if rated else "—"} | {links} |'))
+        value = group if judge=='SPOJ' else rating
+        groups[group].append((rating, f'| [{label}]({url}) | {value if rated else "—"} | {links} |'))
         name = re.sub(r'[^\w .+-]+',' ',title).strip()[:90] or code
+        if judge=='SPOJ':
+            name = ' '.join(name.split())
         dest = folder/group
         dest.mkdir(exist_ok=True,parents=True)
         for num,_,_ in items:
@@ -180,35 +205,17 @@ def rated_index(judge,rows):
     for group in ordered:
         md.append(f'| [{group}]({group.replace(" ","%20")}/README.md) | {len(groups[group])} |')
     for group in ordered:
-        table = ['| Problema | Dificultad | Envíos aceptados |','|---|---:|---|']
+        columns = '| Problema y técnicas | Rango estimado | Envíos aceptados |' if judge=='SPOJ' else '| Problema | Dificultad | Envíos aceptados |'
+        table = [columns,'|---|---:|---|']
         table.extend(row for _,row in sorted(groups[group],key=lambda pair:-pair[0]))
         heading = 'Rating '+group if group!='Sin rating' else group
         md.extend(['','## '+heading,'',*table])
         page = ['# '+judge+' · '+group,'','[Todos los niveles](../README.md)','',*table]
+        if judge=='SPOJ':
+            page[4:4] = [note,'']
         (folder/group/'README.md').write_text('\n'.join(page)+'\n')
     (folder/'README.md').write_text('\n'.join(md)+'\n')
     print(judge,len(problems),'problemas',len(rows),'AC')
-
-
-def render(judge,rows,note):
-    problems = defaultdict(list)
-    for code,title,url,num,link in rows:
-        if not re.fullmatch(r'[A-Za-z0-9_-]+',code) or not str(num).isdigit():
-            raise ValueError('ID inválido')
-        problems[code].append((int(num),link,title,url))
-    if not problems:
-        return
-    md = ['# '+judge+' · '+USER,'',f'**{len(problems)} problemas** · **{len(rows)} envíos AC**','',note,'',
-          '| Problema | Envíos aceptados |','|---|---|']
-    for code,items in sorted(problems.items()):
-        _,_,title,url = max(items)
-        title = re.sub(r'[\[\]|<>\n\r]', ' ', title)
-        links = ' · '.join(f'[AC {num}]({link})' for num,link,_,_ in sorted(items, reverse=True))
-        md.append(f'| [{code} {title}]({url}) | {links} |')
-    folder = ROOT/'Solutions'/judge
-    folder.mkdir(exist_ok=True)
-    (folder/'README.md').write_text('\n'.join(md)+'\n')
-    print(judge, len(problems),'problemas',len(rows),'AC')
 
 
 if __name__=='__main__':
@@ -225,8 +232,8 @@ if __name__=='__main__':
         rows = read('spoj-ac.json')
         out = [(r['code'],'','https://www.spoj.com/problems/'+r['code']+'/',r['id'],
                 'https://www.spoj.com/status/'+r['code']+','+USER+'/') for r in rows]
-        render('SPOJ',out,'Historial personal en texto plano. Se cuentan los códigos distintos con resultado AC. El enlace de cada ID abre el historial del problema para la cuenta.')
         import_sources('SPOJ',{str(r['id']):(r['code'],r['lang']) for r in rows})
+        rated_index('SPOJ',out)
     if '--atcoder' in sys.argv:
         refresh_atcoder()
     if (DATA/'atcoder-ac.json').is_file():
