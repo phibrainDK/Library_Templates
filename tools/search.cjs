@@ -20,7 +20,7 @@ module.exports = function search(root, query) {
         local.push('## ' + name, '')
         let rating = ''
         for (const row of fs.readFileSync(index,'utf8').split('\n')) {
-            if (['Codeforces','CodeChef'].includes(judge) && (row.startsWith('## Rating ') || row === '## Sin rating')) {
+            if (['Codeforces','CodeChef','AtCoder'].includes(judge) && (row.startsWith('## Rating ') || row === '## Sin rating')) {
                 rating = row.replace(/^## (Rating )?/, '').trim()
                 local.push('', '#'+row, '')
             }

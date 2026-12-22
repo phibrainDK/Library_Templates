@@ -1,5 +1,6 @@
 """Genera índices de AC sin publicar las fuentes de los jueces."""
 import json
+import math
 import re
 import shutil
 import time
@@ -40,6 +41,9 @@ def refresh_atcoder():
         raise ValueError('No se encontraron AC')
     ids = {r['problem_id'] for r in seen.values()}
     titles = {p['id']:p['title'] for p in fetch('resources/problems.json') if p['id'] in ids}
+    models = fetch('resources/problem-models.json')
+    difficulty = {k:r['difficulty'] for k,r in models.items() if k in ids and r.get('difficulty') is not None}
+    (DATA/'atcoder-difficulty.json').write_text(json.dumps(difficulty))
     (DATA/'atcoder-ac.json').write_text(json.dumps(list(seen.values())))
     (DATA/'atcoder-titles.json').write_text(json.dumps(titles))
 
@@ -79,7 +83,7 @@ def downloads(base, judge):
 def import_sources(judge, records):
     if not records:
         return
-    out = ROOT/'Solutions'/judge/'sources'
+    out = DATA/'atcoder-sources' if judge=='AtCoder' else ROOT/'Solutions'/judge/'sources'
     for pid,(code,_) in records.items():
         if not re.fullmatch(r'[A-Za-z0-9_-]+',code) or not re.fullmatch(r'[0-9]+',pid):
             raise ValueError('ID incorrecto')
@@ -119,10 +123,27 @@ def import_sources(judge, records):
     print(judge,'fuentes locales:',sum(1 for p in out.glob('*') if p.is_file()))
 
 
-def codechef(rows):
-    meta = read('chef-meta.json') if (DATA/'chef-meta.json').exists() else {}
-    folder = ROOT/'Solutions/CodeChef'
-    sources = {p.stem:p for p in (folder/'sources').glob('*') if p.is_file()}
+def atcoder_rating(value):
+    # AtCoder Problems clipDifficulty, with JavaScript rounding.
+    adjusted = value if value >= 400 else 400 * math.exp(value/400 - 1)
+    return math.floor(adjusted + 0.5)
+
+
+def rated_index(judge,rows):
+    folder = ROOT/'Solutions'/judge
+    if judge=='AtCoder':
+        difficulty = read('atcoder-difficulty.json')
+        meta = {code:dict(title=title,rating=atcoder_rating(difficulty[code]) if code in difficulty else -1)
+                for code,title in read('atcoder-titles.json').items()}
+        source_dir = DATA/'atcoder-sources'
+        width = 400
+        note = 'Dificultad estimada por [AtCoder Problems](https://kenkoooo.com/atcoder/), en intervalos de 400 puntos. Sin rating agrupa los problemas sin estimación.'
+    else:
+        meta = read('chef-meta.json') if (DATA/'chef-meta.json').exists() else {}
+        source_dir = folder/'sources'
+        width = 100
+        note = 'Dificultad del [catálogo de CodeChef](https://www.codechef.com/practice). Se agrupan los problemas por intervalos de 100 puntos. Sin rating indica que no se encontró una dificultad positiva.'
+    sources = {p.stem:p for p in source_dir.glob('*') if p.is_file()}
     groups = defaultdict(list)
     problems = defaultdict(list)
     for code,_,url,num,link in rows:
@@ -133,14 +154,15 @@ def codechef(rows):
         return
     for code,items in sorted(problems.items()):
         info = meta.get(code,{})
-        rating = int(info.get('rating',0))
-        start = rating // 100 * 100
-        group = f'{start}-{start+99}' if rating > 0 else 'Sin rating'
+        rating = int(info.get('rating',-1))
+        start = rating // width * width
+        rated = rating >= 0 if judge=='AtCoder' else rating > 0
+        group = f'{start}-{start+width-1}' if rated else 'Sin rating'
         title = re.sub(r'[\[\]|<>\n\r]', ' ', info.get('title','')).strip()
         _,url,_ = max(items)
         links = ' · '.join(f'[AC {num}]({link})' for num,_,link in sorted(items,reverse=True))
         label = (code+' '+title).strip()
-        groups[group].append((rating, f'| [{label}]({url}) | {rating or "—"} | {links} |'))
+        groups[group].append((rating, f'| [{label}]({url}) | {rating if rated else "—"} | {links} |'))
         name = re.sub(r'[^\w .+-]+',' ',title).strip()[:90] or code
         dest = folder/group
         dest.mkdir(exist_ok=True,parents=True)
@@ -152,8 +174,7 @@ def codechef(rows):
                     raise ValueError('Se conserva la fuente local de '+code)
                 if not target.exists():
                     shutil.copyfile(src,target)
-    md = ['# CodeChef · '+USER,'',f'**{len(problems)} problemas** · **{len(rows)} envíos AC**','',
-          'Dificultad del [catálogo de CodeChef](https://www.codechef.com/practice). Se agrupan los problemas por intervalos de 100 puntos. Sin rating indica que no se encontró una dificultad positiva.','',
+    md = ['# '+judge+' · '+USER,'',f'**{len(problems)} problemas** · **{len(rows)} envíos AC**','',note,'',
           '| Dificultad | Problemas |','|---|---:|']
     ordered = sorted(groups,key=lambda g:max(r for r,_ in groups[g]),reverse=True)
     for group in ordered:
@@ -163,10 +184,10 @@ def codechef(rows):
         table.extend(row for _,row in sorted(groups[group],key=lambda pair:-pair[0]))
         heading = 'Rating '+group if group!='Sin rating' else group
         md.extend(['','## '+heading,'',*table])
-        page = ['# CodeChef · '+group,'','[Todos los niveles](../README.md)','',*table]
+        page = ['# '+judge+' · '+group,'','[Todos los niveles](../README.md)','',*table]
         (folder/group/'README.md').write_text('\n'.join(page)+'\n')
     (folder/'README.md').write_text('\n'.join(md)+'\n')
-    print('CodeChef',len(problems),'problemas',len(rows),'AC')
+    print(judge,len(problems),'problemas',len(rows),'AC')
 
 
 def render(judge,rows,note):
@@ -219,9 +240,9 @@ if __name__=='__main__':
             base='https://atcoder.jp/contests/'+r['contest_id']
             pid=r['problem_id']
             out.append((pid,titles.get(pid,''),base+'/tasks/'+pid,r['id'],base+'/submissions/'+str(r['id'])))
-        render('AtCoder',out,'Fuente: [AtCoder Problems](https://github.com/kenkoooo/AtCoderProblems/blob/main/doc/api.md). El juez puede pedir iniciar sesión para mostrar el código.')
         import_sources('AtCoder',{str(r['id']):(r['problem_id'],r['language']) for r in read('atcoder-ac.json')
                                   if r['result']=='AC' and r['user_id']==USER})
+        rated_index('AtCoder',out)
     if (DATA/'chef-ac.json').is_file():
         out = []
         for r in read('chef-ac.json'):
@@ -230,4 +251,4 @@ if __name__=='__main__':
             if not re.fullmatch('/(?:[A-Za-z0-9_-]+/)?problems/'+re.escape(r['code']),r['path']):
                 raise ValueError('Problema inválido')
             out.append((r['code'],'','https://www.codechef.com'+r['path'],r['id'],'https://www.codechef.com/viewsolution/'+str(r['id'])))
-        codechef(out)
+        rated_index('CodeChef',out)

@@ -47,6 +47,8 @@ El [historial por juez](Solutions/) separa los AC de las plantillas. Los comando
 
 En [Codeforces](Solutions/Codeforces/), cada carpeta corresponde al rating del problema. Por ejemplo, [3000](Solutions/Codeforces/3000/) contiene el índice de ese nivel. En la copia local, las fuentes siguen el formato `Solutions/Codeforces/3000/150E - Freezing with Style - 390870906.cpp`.
 
+[AtCoder](Solutions/AtCoder/) usa la dificultad estimada de AtCoder Problems en intervalos de 400 puntos. Usa `make find AtCoder 2000` para consultar el rango 2000–2399. Los problemas sin estimación aparecen en `Sin rating`.
+
 [CodeChef](Solutions/CodeChef/) agrupa las soluciones en intervalos de 100 puntos. Usa `make find CodeChef 1500` para consultar el intervalo 1500–1599 o `make find INCMEX` para buscar por código. El índice usa los metadatos locales de `Lab/local/chef-meta.json`.
 
 ### Copias locales de AtCoder y SPOJ
