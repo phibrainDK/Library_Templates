@@ -148,9 +148,13 @@ make a IN=sample.in FMT=0           Cambiar entrada y omitir formato
 make build P=ac                     Solo compilar
 make lazy P=cf                      Insertar lazy en cf.cpp
 make tk lazy dsu P=cf               Insertar varias plantillas
+make reset [P=cf]                   Respaldar y restaurar la base (por defecto main)
 make new P=ronda T=ntt              Crear Work/ronda.cpp
 make list | make deps ntt           Catálogo y dependencias
 make find 914F                      Buscar un AC local
+make import-ac [DIR=/ruta]          Importar JSON de AtCoder y SPOJ
+make export-ac                      Preparar la extensión local para Chrome
+make atcoder | make yosupo          Actualizar el historial del juez
 make save P=ac URL=... SUB=...      Registrar AC sin publicar
 make bench P=ac IN=in REPEAT=3      Tiempo y memoria
 make bench P=cf GEN=gen.py ARGS='100 42' REF=brute
@@ -180,10 +184,12 @@ make clean                          Limpiar ejecutables de fuentes locales""")
             if is_binary(dest) and (CACHE / "built").exists() and str(dest) in (CACHE / "built").read_text().splitlines():
                 dest.unlink()
         return
-    if mode in {"tk", "new", "list", "deps", "find", "save", "shortcut"}:
+    if mode in {"tk", "new", "reset", "list", "deps", "find", "save", "shortcut"}:
         items = (arg("T") or arg("Q") or arg("EXTRA_TK")).split()
         file = p if p.endswith(".cpp") else p + ".cpp"
-        if mode == "new":
+        if mode == "reset":
+            cmd = ["reset", file, *arg("T").split()]
+        elif mode == "new":
             cmd = ["new", file, *items]
         elif mode == "save":
             if not arg("URL"):

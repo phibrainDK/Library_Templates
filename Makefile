@@ -11,7 +11,7 @@ export P CXX CXXFLAGS FORMAT FMT IN GEN ARGS REF N SEED REPEAT CASE T Q URL SUB
 RUN = python3 "$(ROOT_TK)/Lab/run.py"
 TK = "$(ROOT_TK)/tk"
 
-.PHONY: help run build bench stress lab benches check new tk list deps find save sync status clean
+.PHONY: help run build bench stress lab benches check new reset tk list deps find save sync status clean import-ac yosupo atcoder
 help:
 	@$(RUN) help
 
@@ -31,10 +31,19 @@ $(EXTRA_TK): ; @:
 endif
 endif
 
-new tk deps list find save:
+new reset tk deps list find save:
 	@$(RUN) $@
 
 sync:
+	@$(TK) sync
+
+.PHONY: export-ac
+import-ac atcoder export-ac:
+	@python3 "$(ROOT_TK)/tools/judges.py" $(if $(filter atcoder,$@),--atcoder) $(if $(filter export-ac,$@),--extension) $(if $(DIR),"$(DIR)")
+	@$(TK) sync
+
+yosupo:
+	@python3 "$(ROOT_TK)/tools/yosupo.py"
 	@$(TK) sync
 
 status:
@@ -44,7 +53,7 @@ status:
 
 # Explicit targets also work when the last build left an executable in cwd.
 SOURCES := $(sort $(basename $(notdir $(wildcard *.cpp $(ROOT_TK)/Work/*.cpp))))
-PROGRAMS := $(filter-out help run build bench stress lab benches check new tk list deps find save sync status clean $(EXTRA_TK),$(SOURCES))
+PROGRAMS := $(filter-out help run build bench stress lab benches check new reset tk list deps find save sync status clean import-ac yosupo atcoder $(EXTRA_TK),$(SOURCES))
 .PHONY: $(PROGRAMS)
 $(PROGRAMS):
 	@$(RUN) run "$@"

@@ -1,4 +1,5 @@
 #pragma once
+#include "hashing.hpp"
 // Min-cost maximum flow on a directed graph.  Vertex labels are arbitrary;
 // they are compressed internally when first seen in AddEdge/GetMaxFlow.
 struct MCMF {

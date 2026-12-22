@@ -1,4 +1,5 @@
 #pragma once
+#include "mod_arithmetic.hpp"
 #include "fft.hpp"
 ll bgs_mod;
 

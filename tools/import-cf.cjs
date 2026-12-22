@@ -6,19 +6,21 @@ const root = path.dirname(__dirname)
 const data = path.resolve(process.argv[2] || path.join(root,'../review'))
 const handle = (process.argv[3] || 'phibrain').toLowerCase()
 const best = new Map()
-for (const name of ['submissions.json','current_assessment/recent_sources.json','current_assessment/submissions.json']) {
-    const file = path.join(data,name)
+const files = ['submissions.json','current_assessment/recent_sources.json','current_assessment/submissions.json'].map(name=>path.join(data,name))
+files.push(path.join(root,'Lab/local/cf-2000-sources.json'),path.join(root,'Lab/local/cf-accepted.json'))
+for (const file of files) {
     if (!fs.existsSync(file)) continue
     for (const s of JSON.parse(fs.readFileSync(file,'utf8'))) {
         if (s.verdict !== 'OK' || s.author?.members?.length !== 1 || s.author.members[0].handle.toLowerCase() !== handle) continue
         if (!Number.isSafeInteger(s.id) || !Number.isSafeInteger(s.contestId) || !/^[A-Za-z0-9]+$/.test(s.problem.index)) continue
+        if (!(s.problem.rating >= 2000)) continue
         const id = s.contestId + s.problem.index
         const old = best.get(id)
         const src = s.source || ''
         const cpp = s.programmingLanguage.includes('C++')
         const own = cpp && /#\s*define\s+(?:FER|fastio)\b|\bvoid\s+handler\s*\(\s*int/.test(src)
         const rank = own ? 3 : src && cpp ? 2 : src ? 1 : 0
-        if (!old || rank > old.rank || (rank === old.rank && s.id > old.s.id))
+        if (!old || (!!src && !old.src) || (!!src === !!old.src && s.id > old.s.id))
             best.set(id, {s,rank,src})
     }
 }
@@ -33,7 +35,7 @@ for (const [pid,{s,rank,src}] of [...best].sort((a,b) => a[1].s.contestId-b[1].s
     const matched = rank === 3
     const family = matched ? 'Codeforces' : 'Historical'
     const group = family + '/' + bucket
-    if (!groups.has(group)) groups.set(group,[])
+    if (!groups.has(s.problem.rating)) groups.set(s.problem.rating,[])
     let code = 'Solo enlace'
     if (src && ext && !/PRIVATE KEY|cookie\s*[:=]|authorization:|api[_-]?(?:key|secret)|github_pat_|ghp_|C:\\Users|\/home\//i.test(src)) {
         const folder = path.join(root,'Solutions',group)
@@ -47,7 +49,7 @@ for (const [pid,{s,rank,src}] of [...best].sort((a,b) => a[1].s.contestId-b[1].s
         else historical++
     } else skipped++
     const title = s.problem.name.replace(/[|\[\]<>\r\n]/g,' ')
-    groups.get(group).push('| [' + pid + ' ' + title + '](' + url + '/problem/' + s.problem.index + ') | ' +
+    groups.get(s.problem.rating).push('| [' + pid + ' ' + title + '](' + url + '/problem/' + s.problem.index + ') | ' +
         code + ' | [OK ' + s.id + '](' + url + '/submission/' + s.id + ') |')
 }
 function index(file, lines) {
@@ -56,16 +58,13 @@ function index(file, lines) {
     if (fs.existsSync(file)) save(file,fs.readFileSync(file,'utf8'),text)
     else fs.writeFileSync(file,text,{flag:'wx'})
 }
-for (const family of ['Codeforces','Historical']) {
-    const md = ['# ' + (family==='Codeforces'?'Codeforces con cabecera personal':'Otros envíos históricos de Codeforces'), '',
-        'Un envío individual con veredicto OK por problema, según el historial local. El índice enlaza a Codeforces. La detección de cabecera usa FER, fastio o handler.', '']
-    for (const [group,rows] of groups) {
-        if (!group.startsWith(family+'/')) continue
-        const start = Number(group.split('/')[1])
-        const title = 'Concursos ' + start + ' a ' + (start+99)
-        md.push('- [' + title + '](' + start + '/README.md) · ' + rows.length)
-        index(path.join(root,'Solutions',group,'README.md'),['# ' + title,'','| Problema | Código | Envío |','|---|---|---|',...rows])
-    }
-    index(path.join(root,'Solutions',family,'README.md'),md)
+const md = ['# Codeforces · 2000+', '',
+    '**'+best.size+' problemas** con un envío individual aceptado. Ordenados por dificultad del problema. Se excluyen los envíos de equipo y los problemas sin rating.', '',
+    '| Rating | Problemas |','|---|---:|']
+const ratings=[...groups.keys()].sort((a,b)=>b-a)
+for (const rating of ratings) md.push('| ['+rating+'](#rating-'+rating+') | '+groups.get(rating).length+' |')
+for (const rating of ratings) {
+    md.push('','## Rating '+rating,'','| Problema | Lenguaje | Envío |','|---|---|---|',...groups.get(rating))
 }
+index(path.join(root,'Solutions/Codeforces/README.md'),md)
 console.log({problems:best.size, own, historical, skipped})

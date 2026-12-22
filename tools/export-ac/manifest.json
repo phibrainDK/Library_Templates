@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "AC locales · phibrain",
+  "version": "1.1",
+  "description": "Exporta tus envíos aceptados de AtCoder o SPOJ tras pulsar el botón de la extensión.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Guardar mis AC en este juez",
+    "default_popup": "popup.html"
+  }
+}

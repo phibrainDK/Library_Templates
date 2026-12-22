@@ -6,7 +6,8 @@
     "Cadenas": "sa",
     "Matemáticas": "number_theory dirichlet fft ntt_poly fwht bostan_mori bostan_gaudry_schots subset_convolution multivariate_convolution relaxed_convolution min_plus_convolution",
     "Geometría y DP": "welzl_mec cht_dynamic lichao lichao_rollback lis_in_range unit_monge_mul",
-    "Consultas": "mo mo_on_tree"
+    "Consultas": "mo mo_on_tree",
+    "Utilidades": "hashing pbds hash_maps debug_trace mod_arithmetic fast_io rng"
   },
   "aliases": {
     "lazy": "seg_lazy lazy_propagation",
@@ -22,7 +23,13 @@
     "min_cost_b_flow": "bflow",
     "persistent_dynamic_seg": "pseg",
     "welzl_mec": "mec",
-    "mo_on_tree": "motree"
+    "mo_on_tree": "motree",
+    "hashing": "hash",
+    "hash_maps": "oa fastmap",
+    "debug_trace": "trace",
+    "mod_arithmetic": "mod",
+    "fast_io": "io",
+    "pbds": "ordered_set"
   },
   "extra": {},
   "rename": {

@@ -1,0 +1,174 @@
+"""Genera índices de AC sin publicar las fuentes de los jueces."""
+import json
+import re
+import shutil
+import time
+import sys
+from collections import defaultdict
+from pathlib import Path
+from urllib.request import urlopen
+from urllib.parse import urlencode
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'Lab/local'
+USER = 'phibrain'
+DATA.mkdir(parents=True,exist_ok=True)
+
+
+def fetch(path):
+    time.sleep(1.5)
+    with urlopen('https://kenkoooo.com/atcoder/' + path,timeout=25) as response:
+        return json.load(response)
+
+
+def refresh_atcoder():
+    seen = {}
+    start = 0
+    while True:
+        params = urlencode(dict(user=USER,from_second=start))
+        rows = fetch('atcoder-api/v3/user/submissions?' + params)
+        for row in rows:
+            if row['user_id']==USER and row['result']=='AC':
+                seen[row['id']] = row
+        if len(rows)<500:
+            break
+        end = max(r['epoch_second'] for r in rows)
+        if end <= start:
+            raise ValueError('Paginación sin avance')
+        start = end
+    if not seen:
+        raise ValueError('No se encontraron AC')
+    ids = {r['problem_id'] for r in seen.values()}
+    titles = {p['id']:p['title'] for p in fetch('resources/problems.json') if p['id'] in ids}
+    (DATA/'atcoder-ac.json').write_text(json.dumps(list(seen.values())))
+    (DATA/'atcoder-titles.json').write_text(json.dumps(titles))
+
+
+def read(name):
+    return json.loads((DATA/name).read_text())
+
+
+def load_spoj(file):
+    text = file.read_text(encoding='utf-8-sig',errors='replace')
+    if not re.search(r'\bphibrain\b',text,re.I):
+        raise ValueError('No se pudo confirmar la cuenta de SPOJ.')
+    unique = {}
+    for line in text.splitlines():
+        fields = [f.strip() for f in line.split('|')]
+        if len(fields)<8 or fields[4]!='AC' or not fields[1].isdigit():
+            continue
+        num,code,lang = fields[1],fields[3],fields[7]
+        if not re.fullmatch(r'[A-Za-z0-9_-]+',code):
+            raise ValueError('Código de SPOJ inválido')
+        unique[num] = dict(id=num,code=code,lang=lang)
+    if not unique:
+        raise ValueError('El historial no contiene filas AC.')
+    (DATA/'spoj-ac.json').write_text(json.dumps(list(unique.values())))
+
+
+def import_sources(judge, records):
+    if not records:
+        return
+    out = ROOT/'Solutions'/judge/'sources'
+    for pid,(code,_) in records.items():
+        if not re.fullmatch(r'[A-Za-z0-9_-]+',code) or not re.fullmatch(r'[0-9]+',pid):
+            raise ValueError('ID incorrecto')
+    home = next((p.parent for p in ROOT.parents if p.name == 'Desktop'), Path.home())
+    folders = [Path(arg) for arg in sys.argv[1:] if not arg.startswith('--')]
+    for base in folders or [home/'Downloads']:
+        for file in base.glob(judge.lower()+'-phibrain-ac*.json'):
+            for row in json.loads(file.read_text()):
+                pid = str(row['id'])
+                if pid not in records:
+                    raise ValueError('Envío ausente en el historial AC: '+pid)
+                code,lang = records[pid]
+                ext = 'cpp' if re.search(r'cpp|c\+\+',lang,re.I) else 'py' if re.search(r'py',lang,re.I) else 'txt'
+                dest = out/(code+'-'+pid+'.'+ext)
+                src = row['source']
+                if not isinstance(src,str) or not src.strip() or re.match(r'\s*<(?:!doctype|html)',src,re.I):
+                    raise ValueError('Respuesta no válida para '+pid)
+                out.mkdir(exist_ok=True,parents=True)
+                if dest.exists():
+                    if dest.read_bytes()!=src.encode():
+                        raise ValueError('Se conserva la versión local de '+pid)
+                else:
+                    dest.write_bytes(src.encode())
+    folder = DATA/'export-ac'
+    if folder.is_dir():
+        newest = {}
+        saved = {p.stem.rsplit('-',1)[0] for p in out.glob('*') if p.is_file()}
+        if judge=='AtCoder':
+            contests = {str(r['id']):r['contest_id'] for r in read('atcoder-ac.json')}
+        for pid in sorted(records,key=int,reverse=True):
+            code = records[pid][0]
+            if code in newest or code in saved:
+                continue
+            newest[code] = dict(id=pid,code=code)
+            if judge=='AtCoder':
+                newest[code]['contest'] = contests[pid]
+        (folder/(judge.lower()+'.json')).write_text(json.dumps(list(newest.values())))
+    print(judge,'fuentes locales:',sum(1 for p in out.glob('*') if p.is_file()))
+
+
+def render(judge,rows,note):
+    problems = defaultdict(list)
+    for code,title,url,num,link in rows:
+        if not re.fullmatch(r'[A-Za-z0-9_-]+',code) or not str(num).isdigit():
+            raise ValueError('ID inválido')
+        problems[code].append((int(num),link,title,url))
+    if not problems:
+        return
+    md = ['# '+judge+' · '+USER,'',f'**{len(problems)} problemas** · **{len(rows)} envíos AC**','',note,'',
+          '| Problema | Envíos aceptados |','|---|---|']
+    for code,items in sorted(problems.items()):
+        _,_,title,url = max(items)
+        title = re.sub(r'[\[\]|<>\n\r]', ' ', title)
+        links = ' · '.join(f'[AC {num}]({link})' for num,link,_,_ in sorted(items, reverse=True))
+        md.append(f'| [{code} {title}]({url}) | {links} |')
+    folder = ROOT/'Solutions'/judge
+    folder.mkdir(exist_ok=True)
+    (folder/'README.md').write_text('\n'.join(md)+'\n')
+    print(judge, len(problems),'problemas',len(rows),'AC')
+
+
+if __name__=='__main__':
+    if '--extension' in sys.argv:
+        folder = DATA/'export-ac'
+        folder.mkdir(exist_ok=True)
+        for name in ('manifest.json','popup.html','popup.js','export.js'):
+            shutil.copyfile(ROOT/'tools/export-ac'/name,folder/name)
+        print('Extensión local:', folder)
+    raw = ROOT.parent/'spoj.txt'
+    if raw.exists():
+        load_spoj(raw)
+    if (DATA/'spoj-ac.json').is_file():
+        rows = read('spoj-ac.json')
+        out = [(r['code'],'','https://www.spoj.com/problems/'+r['code']+'/',r['id'],
+                'https://www.spoj.com/status/'+r['code']+','+USER+'/') for r in rows]
+        render('SPOJ',out,'Historial personal en texto plano. Se cuentan los códigos distintos con resultado AC. El enlace de cada ID abre el historial del problema para la cuenta.')
+        import_sources('SPOJ',{str(r['id']):(r['code'],r['lang']) for r in rows})
+    if '--atcoder' in sys.argv:
+        refresh_atcoder()
+    if (DATA/'atcoder-ac.json').is_file():
+        titles = read('atcoder-titles.json')
+        out = []
+        for r in read('atcoder-ac.json'):
+            if r['user_id']!=USER or r['result']!='AC':
+                continue
+            if not re.fullmatch('[a-zA-Z0-9_-]+',r['contest_id']):
+                raise ValueError('Concurso inválido')
+            base='https://atcoder.jp/contests/'+r['contest_id']
+            pid=r['problem_id']
+            out.append((pid,titles.get(pid,''),base+'/tasks/'+pid,r['id'],base+'/submissions/'+str(r['id'])))
+        render('AtCoder',out,'Fuente: [AtCoder Problems](https://github.com/kenkoooo/AtCoderProblems/blob/main/doc/api.md). El juez puede pedir iniciar sesión para mostrar el código.')
+        import_sources('AtCoder',{str(r['id']):(r['problem_id'],r['language']) for r in read('atcoder-ac.json')
+                                  if r['result']=='AC' and r['user_id']==USER})
+    if (DATA/'chef-ac.json').is_file():
+        out = []
+        for r in read('chef-ac.json'):
+            if r['handle']!=USER or r['status']!='AC':
+                continue
+            if not re.fullmatch('/(?:[A-Za-z0-9_-]+/)?problems/'+re.escape(r['code']),r['path']):
+                raise ValueError('Problema inválido')
+            out.append((r['code'],'','https://www.codechef.com'+r['path'],r['id'],'https://www.codechef.com/viewsolution/'+str(r['id'])))
+        render('CodeChef',out,'Solo se incluyen los envíos con veredicto `accepted` comprobado en el [historial de phibrain](https://www.codechef.com/users/phibrain).')

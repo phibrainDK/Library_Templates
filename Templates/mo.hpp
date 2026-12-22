@@ -1,4 +1,5 @@
 #pragma once
+#include "mod_arithmetic.hpp"
 #pragma push_macro("MOD")
 #ifndef MOD
 #define MOD 998244353

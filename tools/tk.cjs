@@ -4,6 +4,11 @@ const path = require('node:path')
 const {library, insert, save, fail} = require('./templates.cjs')
 const root = path.dirname(__dirname)
 const base = path.join(__dirname, fs.existsSync(path.join(__dirname,'base.local.cpp')) ? 'base.local.cpp' : 'base.cpp')
+function fresh() {
+    const poem = path.join(__dirname,'poem.local.txt')
+    const prefix = fs.existsSync(poem) ? fs.readFileSync(poem,'utf8') : ''
+    return prefix + fs.readFileSync(base,'utf8')
+}
 const args = process.argv.slice(2)
 let dir = path.join(root, 'Templates')
 if (args[0] === '--lib') {
@@ -13,6 +18,7 @@ if (args[0] === '--lib') {
 const help = [
     'tk lazy [cf.cpp]          Inserta después de handler. Por defecto usa main.cpp.',
     'tk lazy dsu a.cpp         Admite varias plantillas.',
+    'tk reset main.cpp         Guarda una copia y restaura la cabecera.',
     'tk new ronda.cpp lazy     Crea un archivo con tu cabecera. Nunca sobrescribe.',
     'tk list [texto]           Busca nombres y alias.',
     'tk find 914F              Busca problemas AC por ID o título.',
@@ -38,35 +44,14 @@ function run() {
     if (args[0] === 'find') {
         const needle = args.slice(1).join(' ').toLowerCase()
         if (!needle) fail('Indica el número o el título del problema.')
-        const folder = path.join(root, 'Solutions')
-        for (const file of fs.readdirSync(folder,{recursive:true})) {
-            if (!file.endsWith('README.md')) continue
-            const index = path.join(folder,file)
-            for (const row of fs.readFileSync(index,'utf8').split('\n')) {
-                if (!row.startsWith('| [') || !row.toLowerCase().includes(needle)) continue
-                const links = [...row.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)]
-                if (links.length < 2) continue
-                console.log(links[0][1],links[0][2])
-                const submission = links.find(l => l[1].startsWith('OK ') || l[1] === 'Envío')
-                if (submission) console.log(submission[2])
-                const match = row.match(/\[OK (\d+)\]/)
-                if (match) {
-                    const stem = links[0][1].split(' ')[0] + '-' + match[1]
-                    for (const ext of ['cpp','py','js']) {
-                        const local = path.join(path.dirname(index),stem+'.'+ext)
-                        if (fs.existsSync(local)) console.log(path.relative(process.cwd(),local))
-                    }
-                } else {
-                    const local = path.resolve(folder,row.split('|')[2].trim().replaceAll(String.fromCharCode(96),''))
-                    if (local.startsWith(folder+path.sep) && fs.existsSync(local)) console.log(path.relative(process.cwd(),local))
-                }
-            }
-        }
-        return
+        return require('./search.cjs')(root, needle)
     }
     if (args[0] === 'sync' || args[0] === 'ac') {
         const repo = require('./repository.cjs')
-        if (args[0] === 'sync') return repo.sync(root, dir, lib)
+        if (args[0] === 'sync') {
+            repo.sync(root, dir, lib)
+            return require('./search.cjs')(root)
+        }
         args[2] = contestFile(args[2])
         return repo.ac(root, args.slice(1))
     }
@@ -78,10 +63,10 @@ function run() {
         }
         return
     }
-    const cmd = ['new','show','deps','add'].includes(args[0]) ? args.shift() : 'add'
-    const file = cmd === 'new' ? args.shift() : /\.(cpp|cc|cxx)$/i.test(args.at(-1)) ? args.pop() : 'main.cpp'
+    const cmd = ['new','reset','show','deps','add'].includes(args[0]) ? args.shift() : 'add'
+    const file = ['new','reset'].includes(cmd) ? args.shift() : /\.(cpp|cc|cxx)$/i.test(args.at(-1)) ? args.pop() : 'main.cpp'
     const ids = args.flatMap(s => s.trim().toLowerCase().split(/[,+\s]+/)).filter(Boolean)
-    if (!ids.length && cmd !== 'new') fail(help)
+    if (!ids.length && !['new','reset'].includes(cmd)) fail(help)
     const order = lib.resolve(ids)
     if (cmd === 'deps') return console.log(order.join(' -> '))
     if (cmd === 'show') return console.log(order.map(id => lib.modules.get(id).body).join('\n\n'))
@@ -92,13 +77,28 @@ function run() {
         target.startsWith(path.join(root,'Solutions') + path.sep))
         fail('Elige un archivo de concurso fuera de las plantillas.')
     if (cmd === 'new') {
-        fs.writeFileSync(target, insert(fs.readFileSync(base,'utf8'), lib, ids), {flag: 'wx'})
+        fs.writeFileSync(target, insert(fresh(), lib, ids), {flag: 'wx'})
         return console.log('Creado ' + path.relative(process.cwd(),target))
     }
     if (!fs.lstatSync(target).isFile()) fail('Se necesita un archivo regular.')
     const old = fs.readFileSync(target, 'utf8')
     if (old.includes('\uFFFD') || old.includes('\0')) fail('Guarda el archivo como UTF-8.')
-    const source = old.trim() ? old : fs.readFileSync(base, 'utf8')
+    if (cmd === 'reset') {
+        const canonical = path.join(work,path.basename(target))
+        if (path.dirname(target) !== work && !(fs.existsSync(canonical) &&
+            fs.statSync(canonical,{bigint:true}).ino === fs.statSync(target,{bigint:true}).ino))
+            fail('Solo se puede reiniciar un archivo de Work.')
+        const next = insert(fresh(),lib,ids)
+        if (old === next) return console.log(file + ' ya está limpio.')
+        const backups = path.join(work,'.backups')
+        fs.mkdirSync(backups,{recursive:true})
+        const backup = path.join(backups,Date.now() + '-' + path.basename(target))
+        fs.writeFileSync(backup,old,{flag:'wx'})
+        console.log('Respaldo: ' + path.relative(process.cwd(),backup))
+        save(target,old,next)
+        return console.log('Restablecido ' + file)
+    }
+    const source = old.trim() ? old : fresh()
     const next = insert(source, lib, ids)
     save(target, old, next)
     console.log(file + (old === next ? ' sin cambios' : ' + ' + order.join(', ')))

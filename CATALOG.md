@@ -6,7 +6,7 @@ Generado con tk sync. Cada cabecera contiene una plantilla reutilizable sin main
 
 | Plantilla | Alias | Dependencias directas |
 |---|---|---|
-| [biparting_matching_one_custom_weight](Templates/biparting_matching_one_custom_weight.hpp) |  |  |
+| [biparting_matching_one_custom_weight](Templates/biparting_matching_one_custom_weight.hpp) |  | hashing |
 | [dmst](Templates/dmst.hpp) |  |  |
 | [dynamic_bipartite_checking](Templates/dynamic_bipartite_checking.hpp) |  |  |
 | [extreme_sets_tree](Templates/extreme_sets_tree.hpp) |  |  |
@@ -23,7 +23,7 @@ Generado con tk sync. Cada cabecera contiene una plantilla reutilizable sin main
 
 | Plantilla | Alias | Dependencias directas |
 |---|---|---|
-| [bostan_gaudry_schots](Templates/bostan_gaudry_schots.hpp) | bgs | fft |
+| [bostan_gaudry_schots](Templates/bostan_gaudry_schots.hpp) | bgs | mod_arithmetic, fft |
 | [bostan_mori](Templates/bostan_mori.hpp) | bm | ntt_poly |
 | [dirichlet](Templates/dirichlet.hpp) |  |  |
 | [fft](Templates/fft.hpp) |  |  |
@@ -56,6 +56,18 @@ Generado con tk sync. Cada cabecera contiene una plantilla reutilizable sin main
 | [unit_monge_mul](Templates/unit_monge_mul.hpp) |  |  |
 | [welzl_mec](Templates/welzl_mec.hpp) | mec |  |
 
+## Utilidades
+
+| Plantilla | Alias | Dependencias directas |
+|---|---|---|
+| [debug_trace](Templates/debug_trace.hpp) | trace |  |
+| [fast_io](Templates/fast_io.hpp) | io |  |
+| [hash_maps](Templates/hash_maps.hpp) | oa fastmap |  |
+| [hashing](Templates/hashing.hpp) | hash |  |
+| [mod_arithmetic](Templates/mod_arithmetic.hpp) | mod |  |
+| [pbds](Templates/pbds.hpp) | ordered_set | hashing |
+| [rng](Templates/rng.hpp) |  |  |
+
 ## Estructuras
 
 | Plantilla | Alias | Dependencias directas |
@@ -74,7 +86,7 @@ Generado con tk sync. Cada cabecera contiene una plantilla reutilizable sin main
 
 | Plantilla | Alias | Dependencias directas |
 |---|---|---|
-| [mo](Templates/mo.hpp) |  |  |
+| [mo](Templates/mo.hpp) |  | mod_arithmetic |
 | [mo_on_tree](Templates/mo_on_tree.hpp) | motree |  |
 
 ## Cadenas
@@ -87,8 +99,10 @@ Generado con tk sync. Cada cabecera contiene una plantilla reutilizable sin main
 
 ~~~mermaid
 graph LR
+  biparting_matching_one_custom_weight --> hashing
   mcmf --> min_cost_max_flow
   min_cost_b_flow --> mcmf
+  bostan_gaudry_schots --> mod_arithmetic
   bostan_gaudry_schots --> fft
   bostan_mori --> ntt_poly
   multivariate_convolution --> ntt_poly
@@ -96,4 +110,6 @@ graph LR
   ntt_poly --> fft
   relaxed_convolution --> ntt_poly
   subset_convolution --> fwht
+  pbds --> hashing
+  mo --> mod_arithmetic
 ~~~

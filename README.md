@@ -2,6 +2,8 @@
 
 Biblioteca personal de programación competitiva en C++17.
 
+**Práctica de phibrain** · [Codeforces ≥ 2000](Solutions/Codeforces/) · [Yosupo](Solutions/Yosupo/) · [AtCoder](Solutions/AtCoder/) · [CodeChef](Solutions/CodeChef/) · [SPOJ](Solutions/SPOJ/)
+
 | Quiero… | Ir a |
 |---|---|
 | Elegir un algoritmo | [Catálogo y dependencias](CATALOG.md) · [Cabeceras](Templates/) |
@@ -23,6 +25,30 @@ make bench P=ronda IN=entrada.txt REPEAT=3
 make benches
 make check
 ```
+
+## Empezar de nuevo y buscar AC
+
+Guarda los cambios del editor antes de usar `make reset`. Reemplaza el contenido del archivo y conserva una copia en `Work/.backups/`. Si existe `tools/poem.local.txt`, se añade antes de la cabecera base.
+
+| Comando | Resultado |
+|---|---|
+| `make reset` | Reinicia main.cpp con la cabecera y main vacío |
+| `make reset P=cf T=lazy` | Reinicia cf.cpp e inserta lazy con sus dependencias |
+| `make lazy P=cf` | Añade lazy al código actual |
+| `make find q_binomial` | Busca por título, código o ID de envío en los índices |
+| `make sync` | Actualiza el catálogo y el índice local de fuentes |
+| `make yosupo` | Actualiza los AC de phibrain mediante la API de Library Checker |
+| `make atcoder` | Actualiza el historial desde AtCoder Problems e importa descargas locales |
+| `make import-ac` | Lee el historial local y los JSON de AtCoder y SPOJ en Descargas. Admite `DIR=/ruta` |
+
+El [historial por juez](Solutions/) separa los AC de las plantillas. Los comandos de importación y búsqueda funcionan sin publicar cambios en Git.
+
+### Copias locales de AtCoder y SPOJ
+
+1. Usa `make atcoder` para obtener el historial de phibrain. Para SPOJ guarda el historial en texto plano en `../spoj.txt`, junto a la carpeta del repositorio.
+2. Ejecuta `make export-ac`. En `chrome://extensions` activa el modo de desarrollador y carga la carpeta descomprimida `Lab/local/export-ac`. Si ya estaba instalada, pulsa **Recargar**.
+3. Desde el perfil del juez con sesión iniciada abre **AC locales · phibrain** y pulsa **Iniciar descarga**. Deja abierta la pestaña. El panel permite guardar un JSON parcial si se interrumpe el proceso.
+4. Ejecuta `make import-ac` tras descargar el JSON. El importador comprueba el ID contra el historial AC y prepara la lista pendiente para la siguiente descarga. Se busca una fuente por problema, empezando por el AC más reciente.
 
 `make ac` formatea, compila y ejecuta tu propio `Work/ac.cpp` con la entrada `in`. También funcionan `make cf`, `make main` y el nombre de cualquier otro archivo de trabajo. En una copia nueva crea primero el archivo con `make new P=ac`. Usa `FMT=0` para omitir el formateo o `make build P=ac` para compilar sin ejecutar. Consulta [Lab](Lab/README.md) para generar casos y comparar soluciones.
 
