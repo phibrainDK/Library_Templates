@@ -48,7 +48,8 @@ function library(dir) {
         ids.forEach(visit)
         return [...order]
     }
-    return {config, modules, resolve}
+    const defaults = resolve(config.defaults || [])
+    return {config, modules, resolve, defaults}
 }
 
 function insert(src, lib, ids) {
@@ -56,30 +57,54 @@ function insert(src, lib, ids) {
     const h = handler.exec(src), end = src.search(main)
     if (end < 0 || (h && h.index > end)) fail('No se encontró un main compatible.')
     const start = h ? h.index + h[0].length : end
+    const order = lib.resolve(ids)
+    // La primera versión de matrix incluía los tipos y el producto binario.
+    // Migrar únicamente el bloque original intacto, nunca cambios del usuario.
+    if (order.includes('matrix_base') && !src.includes('// tk:begin matrix_base')) {
+        const old = src.match(/^\/\/ tk:begin matrix\r?\n([\s\S]*?)^\/\/ tk:end matrix[ \t]*(?=\r?$)/m)
+        if (old) {
+            const hash = require('node:crypto').createHash('sha256').update(old[1].trim().replace(/\r\n/g, '\n')).digest('hex')
+            if (hash !== '8d82e044419d2af426bb149638fc5c2c384524b6eddbb96035bd4355136c139d')
+                fail('El bloque matrix anterior tiene cambios. Se conserva. Usa make new P=prueba T=mat_all.')
+            const blocks = lib.resolve(['matrix']).map(id =>
+                '// tk:begin ' + id + '\n' + lib.modules.get(id).body + '\n// tk:end ' + id)
+            const next = src.replace(old[0], () => blocks.join('\n\n').replace(/\n/g, eol))
+            return insert(next, lib, ids)
+        }
+    }
     const seen = new Set()
+    let group
     let pos = start
     for (const m of src.matchAll(/^\/\/ tk:begin ([\w-]+)\r?\n[\s\S]*?^\/\/ tk:end \1[ \t]*(?=\r?$)/gm)) {
         if (m.index >= end) fail('Bloque fuera de lugar: ' + m[1])
         seen.add(m[1])
+        group = lib.modules.get(m[1])?.group
         pos = m.index + m[0].length
     }
     if ((src.match(/^\/\/ tk:(?:begin|end) /gm) || []).length !== seen.size * 2)
         fail('Bloques tk incompletos o duplicados. Revisa sus marcas.')
     const blocks = []
-    for (const id of lib.resolve(ids)) {
+    for (const id of order) {
         if (seen.has(id)) continue
-        const {body, file} = lib.modules.get(id)
+        const {body, file, group: category} = lib.modules.get(id)
         if (!body || id === 'mcmf') continue
         const signature = body.match(/^(?:namespace|struct|class)\s+([a-zA-Z_]\w*)\s*\{/m)
-        if (signature && new RegExp('^(?:namespace|struct|class)\\s+' + signature[1] + '\\s*\\{', 'm').test(src + '\n' + blocks.join('\n')))
+        // Los módulos de matrices comparten el namespace mat.
+        const shared = signature?.[1] === 'mat' && id.startsWith('matrix') && id !== 'matrix_base'
+        if (signature && !shared && new RegExp('^(?:namespace|struct|class)\\s+' + signature[1] + '\\s*\\{', 'm').test(src + '\n' + blocks.join('\n')))
             fail('Ya existe ' + signature[1] + ' en el archivo. No se duplicó ' + file + '.')
         if (src.includes('"' + file + '"') || src.includes('lib/' + file + '"'))
             fail('Ya existe un include de ' + file)
+        if (category !== group) {
+            blocks.push(('// ── ' + category + ' ').padEnd(70, '─'))
+            group = category
+        }
         blocks.push('// tk:begin ' + id + '\n' + body + '\n// tk:end ' + id)
     }
     if (!blocks.length) return src
     const block = blocks.join('\n\n').replace(/\n/g, eol)
-    return src.slice(0, pos) + eol + eol + block + eol + src.slice(pos)
+    const tail = src.slice(pos).replace(/^(?:[ \t]*\r?\n)+/, '')
+    return src.slice(0, pos) + eol + eol + block + eol + eol + tail
 }
 
 function save(file, old, next) {

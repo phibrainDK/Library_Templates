@@ -124,7 +124,7 @@ def import_sources(judge, records):
             if judge=='AtCoder':
                 newest[code]['contest'] = contests[pid]
         (folder/(judge.lower()+'.json')).write_text(json.dumps(list(newest.values())))
-    print(judge,'fuentes locales:',sum(1 for p in out.glob('*') if p.is_file()))
+    print(f'  {judge:<12} Fuentes locales ·', sum(1 for p in out.glob('*') if p.is_file()))
 
 
 def atcoder_rating(value):
@@ -215,7 +215,7 @@ def rated_index(judge,rows):
             page[4:4] = [note,'']
         (folder/group/'README.md').write_text('\n'.join(page)+'\n')
     (folder/'README.md').write_text('\n'.join(md)+'\n')
-    print(judge,len(problems),'problemas',len(rows),'AC')
+    print(f'  {judge:<12} {len(problems)} problemas  ·  {len(rows)} AC')
 
 
 if __name__=='__main__':
@@ -224,7 +224,7 @@ if __name__=='__main__':
         folder.mkdir(exist_ok=True)
         for name in ('manifest.json','popup.html','popup.js','export.js'):
             shutil.copyfile(ROOT/'tools/export-ac'/name,folder/name)
-        print('Extensión local:', folder)
+        print('  Directorio  ', folder)
     raw = ROOT.parent/'spoj.txt'
     if raw.exists():
         load_spoj(raw)

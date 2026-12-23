@@ -26,6 +26,8 @@ inline void handler(int signal) {
     exit(1);
 }
 
+// ── Solución ───────────────────────────────────────────────────────
+
 int main() {
     fastio;
     signal(SIGSEGV, handler);

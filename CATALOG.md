@@ -28,6 +28,16 @@ Generado con tk sync. Cada cabecera contiene una plantilla reutilizable sin main
 | [dirichlet](Templates/dirichlet.hpp) |  |  |
 | [fft](Templates/fft.hpp) |  |  |
 | [fwht](Templates/fwht.hpp) |  |  |
+| [matrix](Templates/matrix.hpp) | mat matmul matpow | matrix_binary |
+| [matrix_all](Templates/matrix_all.hpp) | mat_all | matrix, matrix_gauss, matrix_charpoly, matrix_sparse, matrix_arbitrary, matrix_mod2 |
+| [matrix_arbitrary](Templates/matrix_arbitrary.hpp) | det_any inverse_any | matrix_rows |
+| [matrix_base](Templates/matrix_base.hpp) | mat_base |  |
+| [matrix_binary](Templates/matrix_binary.hpp) | mul_mod2 | matrix_base |
+| [matrix_charpoly](Templates/matrix_charpoly.hpp) | charpoly characteristic_polynomial hessenberg | matrix_rows |
+| [matrix_gauss](Templates/matrix_gauss.hpp) | gauss det rank inverse solve kernel | matrix_rows |
+| [matrix_mod2](Templates/matrix_mod2.hpp) | mat2 det_mod2 rank_mod2 inverse_mod2 solve_mod2 kernel_mod2 | matrix_binary |
+| [matrix_rows](Templates/matrix_rows.hpp) |  | matrix_base |
+| [matrix_sparse](Templates/matrix_sparse.hpp) | det_sparse sparse_matrix_det wiedemann | matrix_gauss |
 | [min_plus_convolution](Templates/min_plus_convolution.hpp) |  |  |
 | [multivariate_convolution](Templates/multivariate_convolution.hpp) |  | ntt_poly, fft |
 | [ntt_poly](Templates/ntt_poly.hpp) | ntt poly | fft |
@@ -105,6 +115,20 @@ graph LR
   bostan_gaudry_schots --> mod_arithmetic
   bostan_gaudry_schots --> fft
   bostan_mori --> ntt_poly
+  matrix --> matrix_binary
+  matrix_all --> matrix
+  matrix_all --> matrix_gauss
+  matrix_all --> matrix_charpoly
+  matrix_all --> matrix_sparse
+  matrix_all --> matrix_arbitrary
+  matrix_all --> matrix_mod2
+  matrix_arbitrary --> matrix_rows
+  matrix_binary --> matrix_base
+  matrix_charpoly --> matrix_rows
+  matrix_gauss --> matrix_rows
+  matrix_mod2 --> matrix_binary
+  matrix_rows --> matrix_base
+  matrix_sparse --> matrix_gauss
   multivariate_convolution --> ntt_poly
   multivariate_convolution --> fft
   ntt_poly --> fft

@@ -102,14 +102,14 @@ def download(rows):
                 raise ValueError('Envío distinto al solicitado.')
             text = detail.get('source')
             if not text:
-                print('Sin fuente visible:',row['id'], flush=True)
+                print('  Sin fuente  ', row['id'], flush=True)
                 continue
             dest.parent.mkdir(parents=True,exist_ok=True)
             tmp = dest.with_suffix(dest.suffix + '.part')
             tmp.write_bytes(text.encode('utf8'))
             tmp.replace(dest)
         if i % 25 == 0 or i == len(rows):
-            print(f'{i}/{len(rows)}',flush=True)
+            print(f'  Progreso     {i}/{len(rows)}',flush=True)
 
 
 def date(row):
@@ -189,7 +189,7 @@ def render(rows):
             problem,tail = cells(name,items[name])
             md.append(f'| {problem} | {rating} | {technique} | {tail} |')
     (OUT / 'README.md').write_text('\n'.join(md) + '\n')
-    print(sum(local_file(r).is_file() for r in rows),'fuentes en local')
+    print('  Fuentes     ', sum(local_file(r).is_file() for r in rows))
 
 
 if __name__ == '__main__':
@@ -202,7 +202,7 @@ if __name__ == '__main__':
     else:
         rows = submissions()
         index.write_text(json.dumps(rows,ensure_ascii=False,indent=2))
-    print(len(rows),'AC,',len(set(r['problem_name'] for r in rows)),'problemas',flush=True)
+    print('  Yosupo      ', len({r['problem_name'] for r in rows}), 'problemas  · ', len(rows), 'AC', flush=True)
     if '--offline' not in sys.argv and '--index-only' not in sys.argv:
         download(rows)
     connection.close()

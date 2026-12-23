@@ -1,7 +1,8 @@
 const fs = require('fs')
 const path = require('path')
 
-module.exports = function search(root, query) {
+module.exports = function search(root, query, highlight = text => text) {
+    let matches = 0
     const dir = path.join(root, 'Solutions')
     const files = new Map()
     for (const file of fs.readdirSync(dir, {recursive:true})) {
@@ -47,14 +48,20 @@ module.exports = function search(root, query) {
             if (scoped && /^\d{3,4}$/.test(term)) {
                 if (rating.split(/[-+]/)[0] !== term) continue
             } else if (!(heading+' '+row).toLowerCase().includes(term)) continue
-            console.log(heading, label.trim(), url)
-            for (const [,title,link] of submissions) console.log(title, link)
-            for (const rel of present) console.log(path.relative(process.cwd(),path.join(dir,rel)).split(path.sep).join('/'))
-            if (!present.length) console.log('Solo enlace')
+            if (matches++) console.log()
+            console.log(highlight(heading) + '  ·  ' + label.trim())
+            console.log('  Problema       ', url)
+            for (const [,title,link] of submissions) console.log('  ' + title.padEnd(15), link)
+            for (const rel of present) console.log('  Archivo        ', path.relative(process.cwd(),path.join(dir,rel)).split(path.sep).join('/'))
+            if (!present.length) console.log('  Solo enlace')
         }
         local.push('')
     }
-    if (query) return
+    if (query) {
+        if (!matches) console.log('Sin coincidencias para "' + query + '".')
+        else if (matches > 1) console.log('\n' + highlight(matches + ' resultados'))
+        return
+    }
     fs.writeFileSync(path.join(dir,'LOCAL.md'),local.join('\n'))
     const overview = path.join(dir,'README.md')
     if (!fs.existsSync(overview)) return

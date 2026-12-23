@@ -9,24 +9,21 @@ static inline int gc() {
     }
     return buf[pos++];
 }
-static inline void read(ll &result) {
-    bool minus = false;
-    char ch;
+template <class T>
+static inline void read(T &result) {
+    int ch = gc();
     result = 0;
-    ch = gc();
     while (ch != '-' and (ch < '0' or ch > '9')) {
         if (ch == -1) return;
         ch = gc();
     }
-    if (ch == '-') {
-        minus = true;
-        ch = gc();
-    }
+    bool minus = ch == '-';
+    if (minus) ch = gc();
     while (ch >= '0' and ch <= '9') {
-        result = (result << 3) + (result << 1) + (ch - '0');
+        int digit = ch - '0';
+        result = result * 10 + (minus ? -digit : digit);
         ch = gc();
     }
-    if (minus) result = -result;
 }
 static inline char readChar() {
     char ch = gc();
@@ -43,19 +40,24 @@ static inline void flushOut() {
         outpos = 0;
     }
 }
-static inline void outInt(ll x, char end) {
-    if (outpos + 30 >= OUTSZ) flushOut();
-    if (x == 0) {
-        outbuf[outpos++] = '0';
-        if (end) outbuf[outpos++] = end;
-        return;
+struct FastOutput {
+    ~FastOutput() { flushOut(); }
+};
+static FastOutput fast_output;
+
+static inline void out(__int128 x, char end = '\n') {
+    if (outpos + 41 >= OUTSZ) flushOut();
+    unsigned __int128 v = x;
+    if (x < 0) {
+        outbuf[outpos++] = '-';
+        v = -v;
     }
-    char s[32];
+    char s[40];
     int n = 0;
-    while (x > 0) {
-        s[n++] = char('0' + x % 10);
-        x /= 10;
-    }
+    do {
+        s[n++] = char('0' + v % 10);
+        v /= 10;
+    } while (v);
     while (n--) outbuf[outpos++] = s[n];
     if (end) outbuf[outpos++] = end;
 }
@@ -64,22 +66,4 @@ static inline void outString(const char *s) {
         if (outpos + 1 >= OUTSZ) flushOut();
         outbuf[outpos++] = *s++;
     }
-}
-static inline void outLL(ll x, char end) {
-    if (outpos + 30 >= OUTSZ) flushOut();
-    if (x < 0) {
-        outbuf[outpos++] = '-';
-        ll v = -(ll)x;
-        char s[32];
-        int n = 0;
-        do {
-            s[n++] = char('0' + v % 10);
-            v /= 10;
-        } while (v);
-        while (n--) outbuf[outpos++] = s[n];
-    } else {
-        outInt(x, 0);
-    }
-
-    if (end) outbuf[outpos++] = end;
 }

@@ -24,6 +24,68 @@ def arg(name, default=""):
     return os.environ.get(name) or default
 
 
+def colored(stream):
+    return stream.isatty() and not arg("NO_COLOR") and arg("TERM") != "dumb"
+
+
+def paint(text, code, stream):
+    return f"\033[{code}m{text}\033[0m" if colored(stream) else text
+
+
+def heading(title):
+    print(paint(title, "1;36", sys.stdout), flush=True)
+
+
+def note(label, detail, code="1;36"):
+    print(paint(label.ljust(12), code, sys.stderr), detail, file=sys.stderr, flush=True)
+
+
+def toolkit(cmd):
+    flags = ["--color"] if colored(sys.stdout) else []
+    run([ROOT / "tk", *flags, *cmd])
+
+
+def help_menu():
+    groups = {
+        "Compilar y ejecutar": [
+            ("ac | cf | main", "Compilar y ejecutar con in"),
+            ("run P=ac IN=sample.in FMT=0", "Usar otra entrada sin formatear"),
+            ("build P=ac", "Solo compilar"),
+            ("new P=ronda T=ntt", "Crear Work/ronda.cpp"),
+            ("reset P=cf", "Respaldar y restaurar la base")],
+        "Plantillas": [
+            ("list [texto]", "Buscar por nombre, alias o categoría"),
+            ("deps ntt", "Ver el orden de inserción"),
+            ("lazy P=cf", "Insertar lazy en cf.cpp"),
+            ("tk lazy dsu P=cf", "Insertar varias plantillas")],
+        "Rendimiento y pruebas": [
+            ("benches", "Listar generadores y pruebas"),
+            ("bench P=ac IN=in REPEAT=3", "Medir tiempo y memoria"),
+            ("bench P=cf GEN=gen.py REF=brute", "Comparar con una referencia"),
+            ("stress P=cf GEN=gen N=100 SEED=1", "Comparar con brute por semilla"),
+            ("lab CASE=number_theory ARGS=100000", "Ejecutar una prueba del laboratorio"),
+            ("check", "Verificar plantillas y C++17")],
+        "Soluciones aceptadas": [
+            ("find 914F", "Buscar por número o título"),
+            ("find Codeforces 2400", "Filtrar por juez y rating"),
+            ("save P=ac URL=... SUB=...", "Guardar un AC local"),
+            ("import-ac [DIR=/ruta]", "Importar JSON de AtCoder y SPOJ"),
+            ("export-ac", "Preparar la extensión de Chrome"),
+            ("atcoder | yosupo", "Actualizar el historial del juez")],
+        "Mantenimiento": [
+            ("sync", "Regenerar índices locales"),
+            ("status", "Consultar el estado de Git"),
+            ("clean", "Eliminar ejecutables generados"),
+            ("help", "Mostrar esta guía")],
+    }
+    width = max(len(cmd) for rows in groups.values() for cmd, _ in rows)
+    for title, rows in groups.items():
+        heading(title)
+        for cmd, description in rows:
+            print(f"  make {cmd:<{width}}  {description}")
+        print()
+
+
 def number(name, default):
     n = int(arg(name, str(default)))
     if n < 1:
@@ -57,7 +119,7 @@ def compile_cpp(src, dest, fmt=False):
     if dest.is_symlink() or (dest.exists() and not is_binary(dest)):
         raise ValueError("Se conserva el archivo existente " + str(dest))
     flags = shlex.split(arg("CXXFLAGS", "-O2 -std=c++17 -pipe"))
-    print("Compilando", src, flush=True)
+    note("Compilando", os.path.relpath(src))
     run([arg("CXX", "g++"), *flags, "-I", ROOT.parent, "-I", ROOT, src, "-o", dest])
     return dest.resolve()
 
@@ -93,7 +155,8 @@ def generator(name, folder):
 
 def bench(src, stress):
     folder = Path(tempfile.mkdtemp(prefix=src.stem + "-", dir=CACHE))
-    print("Resultados:", folder, flush=True)
+    heading(("Stress" if stress else "Benchmark") + "  ·  " + src.name)
+    print("  Resultados  ", folder, flush=True)
     gen = generator(arg("GEN", "gen" if stress else ""), folder)
     if gen and arg("IN"):
         raise ValueError("Usa IN o GEN, uno por ejecución.")
@@ -133,57 +196,73 @@ def bench(src, stress):
             stats.append((float(secs), int(kib)))
             if brute and not filecmp.cmp(out, expected, shallow=False):
                 raise ValueError(f"WA en semilla {seed}. Compara {expected} y {out}")
-    summary = (f"OK · {len(stats)} ejecuciones · mediana {statistics.median(s for s,_ in stats):.3f} s"
-               f" · máximo {max(s for s,_ in stats):.3f} s · pico {max(k for _,k in stats)} KiB")
+    median = statistics.median(s for s, _ in stats)
+    maximum = max(s for s, _ in stats)
+    peak = max(k for _, k in stats)
+    summary = (f"OK · {len(stats)} ejecuciones · mediana {median:.3f} s"
+               f" · máximo {maximum:.3f} s · pico {peak} KiB")
     (folder / "summary.txt").write_text(summary + "\n")
-    print(summary)
+    print(paint("OK", "1;32", sys.stdout), f" ·  Ejecuciones {len(stats)}")
+    print(f"  Mediana      {median:.3f} s")
+    print(f"  Máximo       {maximum:.3f} s")
+    print(f"  Memoria pico {peak} KiB")
 
 
 def main():
     mode = sys.argv[1]
     p = arg("P", "main")
     if mode == "help":
-        print("""make ac | make cf | make main       Formatear, compilar y ejecutar con in
-make a IN=sample.in FMT=0           Cambiar entrada y omitir formato
-make build P=ac                     Solo compilar
-make lazy P=cf                      Insertar lazy en cf.cpp
-make tk lazy dsu P=cf               Insertar varias plantillas
-make reset [P=cf]                   Respaldar y restaurar la base (por defecto main)
-make new P=ronda T=ntt              Crear Work/ronda.cpp
-make list | make deps ntt           Catálogo y dependencias
-make find 914F                      Buscar un AC local
-make find Codeforces 2400           Listar los AC de ese rating
-make import-ac [DIR=/ruta]          Importar JSON de AtCoder y SPOJ
-make export-ac                      Preparar la extensión local para Chrome
-make atcoder | make yosupo          Actualizar el historial del juez
-make save P=ac URL=... SUB=...      Registrar AC sin publicar
-make bench P=ac IN=in REPEAT=3      Tiempo y memoria
-make bench P=cf GEN=gen.py ARGS='100 42' REF=brute
-make stress P=cf GEN=gen REF=brute N=100 SEED=1
-make benches                        Enumerar generadores y benchmarks
-make lab CASE=number_theory ARGS=100000
-make check                          Comprobar las plantillas y pruebas base
-make sync | make status             Índices locales | estado Git
-make clean                          Limpiar ejecutables de fuentes locales""")
+        help_menu()
         return
     if mode == "benches":
-        for file in sorted(BENCH.glob("bench_*")):
-            if file.suffix == ".sh":
-                print("make lab CASE=" + file.stem[6:])
-            if file.name.endswith("_gen.py"):
-                print("make bench GEN=" + file.stem[6:-4] + " P=...")
+        generators = sorted(f.stem[6:-4] for f in BENCH.glob("bench_*_gen.py"))
+        cases = sorted(f.stem[6:] for f in BENCH.glob("bench_*.sh"))
+        for title, names, command in [("Generadores", generators, "make bench P=ac GEN="),
+                                      ("Pruebas", cases, "make lab CASE=")]:
+            heading(f"{title} ({len(names)})")
+            for name in names:
+                print("  " + command + name)
+            print()
+        return
+    if mode == "status":
+        git = ["git", "-C", ROOT]
+        heading("Repositorio")
+        run([*git, "status", "-sb", "--untracked-files=normal"])
+        print()
+        heading("Último commit")
+        run([*git, "log", "-1", "--oneline"])
+        ahead, behind = subprocess.check_output(
+            [*git, "rev-list", "--left-right", "--count", "HEAD...origin/main"], text=True).split()
+        print()
+        heading("Comparación con origin/main")
+        print(f"  {ahead} por enviar  ·  {behind} por recibir")
+        return
+    if mode in {"import-ac", "export-ac", "atcoder", "yosupo"}:
+        titles = {"import-ac": "Importar soluciones", "export-ac": "Extensión de Chrome",
+                  "atcoder": "Historial de AtCoder", "yosupo": "Historial de Yosupo"}
+        heading(titles[mode])
+        script = "yosupo.py" if mode == "yosupo" else "judges.py"
+        options = {"export-ac": ["--extension"], "atcoder": ["--atcoder"]}.get(mode, [])
+        run([sys.executable, ROOT / "tools" / script, *options, *sys.argv[2:]])
+        mode = "sync"
+    if mode == "sync":
+        toolkit(["sync"])
         return
     if mode == "lab":
         cases = {f.stem[6:]: f for f in BENCH.glob("bench_*.sh")}
         if arg("CASE") not in cases:
             raise ValueError("Elige CASE con make benches.")
+        heading("Laboratorio  ·  " + arg("CASE"))
         timed(["bash", cases[arg("CASE")], *shlex.split(arg("ARGS"))])
         return
     if mode == "clean":
+        removed = 0
         for src in [*WORK.glob("*.cpp"), *Path.cwd().glob("*.cpp")]:
             dest = Path.cwd() / src.stem
             if is_binary(dest) and (CACHE / "built").exists() and str(dest) in (CACHE / "built").read_text().splitlines():
                 dest.unlink()
+                removed += 1
+        note("Limpieza", f"Ejecutables eliminados · {removed}", "1;32")
         return
     if mode in {"tk", "new", "reset", "list", "deps", "find", "save", "shortcut"}:
         items = (arg("T") or arg("Q") or arg("EXTRA_TK")).split()
@@ -202,7 +281,7 @@ make clean                          Limpiar ejecutables de fuentes locales""")
             cmd = [*(items if mode == "tk" else [sys.argv[2]]), file]
         else:
             cmd = [mode, *items]
-        run([ROOT / "tk", *cmd])
+        toolkit(cmd)
         return
     src = source(sys.argv[2] if len(sys.argv) > 2 else p)
     if mode in ("bench", "stress"):
@@ -211,9 +290,12 @@ make clean                          Limpiar ejecutables de fuentes locales""")
     binary = compile_cpp(src, Path.cwd() / src.stem, fmt=mode == "run")
     with (CACHE / "built").open("a") as f:
         print(binary, file=f)
-    if inp:
+    if not inp:
+        note("Compilado", os.path.relpath(binary), "1;32")
+    else:
+        note("Ejecutando", f"{binary.name}  ·  entrada {os.path.relpath(inp)}")
         with inp.open("rb") as f:
-            timed(["/usr/bin/time","-f","%e s · %M KiB", binary], stdin=f)
+            timed(["/usr/bin/time","-f","Tiempo       %e s  ·  Memoria  %M KiB", binary], stdin=f)
 
 
 if __name__ == "__main__":
@@ -223,6 +305,10 @@ if __name__ == "__main__":
     try:
         main()
     except subprocess.CalledProcessError as e:
-        sys.exit("Tiempo excedido (45 s)" if e.returncode == 124 else f"Falló {e.cmd[0]} (código {e.returncode})")
+        if e.cmd[0] != str(ROOT / "tk"):
+            note("Error", "Tiempo excedido (45 s)" if e.returncode == 124 else
+                 f"Falló {Path(e.cmd[0]).name} (código {e.returncode})", "1;31")
+        sys.exit(1)
     except (OSError, ValueError) as e:
-        sys.exit(str(e))
+        note("Error", str(e), "1;31")
+        sys.exit(1)

@@ -1,6 +1,6 @@
 # Library Checker · Yosupo
 
-[phibrain](https://judge.yosupo.jp/user/phibrain) · **150 problemas resueltos** · **204 envíos AC**
+[phibrain](https://judge.yosupo.jp/user/phibrain) · **163 problemas resueltos** · **219 envíos AC**
 
 Rangos aproximados según la técnica, las restricciones y el esfuerzo de implementación desde cero. Son estimaciones personales. La técnica indica una vía de solución posible.
 
@@ -9,12 +9,13 @@ Rangos aproximados según la técnica, las restricciones y el esfuerzo de implem
 | Rango | Problemas | Envíos AC |
 |---|---:|---:|
 | [3200+](3200+/README.md) | 21 | 28 |
-| [2800-3199](2800-3199/README.md) | 38 | 59 |
+| [2800-3199](2800-3199/README.md) | 38 | 60 |
 | [2400-2799](2400-2799/README.md) | 36 | 49 |
-| [2000-2399](2000-2399/README.md) | 25 | 34 |
+| [2000-2399](2000-2399/README.md) | 25 | 35 |
 | [1600-1999](1600-1999/README.md) | 19 | 23 |
 | [1200-1599](1200-1599/README.md) | 9 | 9 |
 | [800-1199](800-1199/README.md) | 2 | 2 |
+| [Sin rating](Sin%20rating/README.md) | 13 | 13 |
 
 ## Por tema
 
@@ -22,7 +23,8 @@ Rangos aproximados según la técnica, las restricciones y el esfuerzo de implem
 |---|---:|---:|
 | [Estructuras de datos](#estructuras-de-datos) | 51 | 71 |
 | [Grafos](#grafos) | 38 | 46 |
-| [Matemáticas](#matemáticas) | 61 | 87 |
+| [Matemáticas](#matemáticas) | 73 | 101 |
+| [Otros](#otros) | 1 | 1 |
 
 ## Actividad
 
@@ -30,7 +32,7 @@ Fechas en hora de Bogotá.
 
 | Mes | Envíos AC |
 |---|---:|
-| 2026-12 | 95 |
+| 2026-12 | 110 |
 | 2026-11 | 8 |
 | 2026-04 | 1 |
 | 2025-08 | 6 |
@@ -167,7 +169,7 @@ Fechas en hora de Bogotá.
 | [Pow of Formal Power Series](https://judge.yosupo.jp/problem/pow_of_formal_power_series) | 2800-3199 | FPS, Generating functions | 2026-12-19 | [AC 425761](https://judge.yosupo.jp/submission/425761) · [AC 17072](https://judge.yosupo.jp/submission/17072) · [AC 16929](https://judge.yosupo.jp/submission/16929) · [AC 16904](https://judge.yosupo.jp/submission/16904) |
 | [$q$-Binomial Coefficient (Prime Mod)](https://judge.yosupo.jp/problem/q_binomial_coefficient_prime_mod) | 2800-3199 | q-Lucas theorem | 2026-12-21 | [AC 426307](https://judge.yosupo.jp/submission/426307) |
 | [$\#_p$ Subset Sum](https://judge.yosupo.jp/problem/sharp_p_subset_sum) | 2800-3199 | FPS, Generating functions | 2026-12-21 | [AC 426337](https://judge.yosupo.jp/submission/426337) · [AC 55724](https://judge.yosupo.jp/submission/55724) · [AC 18843](https://judge.yosupo.jp/submission/18843) · [AC 16893](https://judge.yosupo.jp/submission/16893) · [AC 16891](https://judge.yosupo.jp/submission/16891) |
-| [Determinant of Sparse Matrix](https://judge.yosupo.jp/problem/sparse_matrix_det) | 2800-3199 | Sparse determinant | Sin fecha | [AC 55725](https://judge.yosupo.jp/submission/55725) · [AC 17065](https://judge.yosupo.jp/submission/17065) · [AC 17064](https://judge.yosupo.jp/submission/17064) |
+| [Determinant of Sparse Matrix](https://judge.yosupo.jp/problem/sparse_matrix_det) | 2800-3199 | Sparse determinant | 2026-12-22 | [AC 426511](https://judge.yosupo.jp/submission/426511) · [AC 55725](https://judge.yosupo.jp/submission/55725) · [AC 17065](https://judge.yosupo.jp/submission/17065) · [AC 17064](https://judge.yosupo.jp/submission/17064) |
 | [Sqrt of Formal Power Series](https://judge.yosupo.jp/problem/sqrt_of_formal_power_series) | 2800-3199 | FPS square root | Sin fecha | [AC 16945](https://judge.yosupo.jp/submission/16945) |
 | [Sqrt of Formal Power Series (Sparse)](https://judge.yosupo.jp/problem/sqrt_of_formal_power_series_sparse) | 2800-3199 | FPS square root | 2026-12-19 | [AC 425847](https://judge.yosupo.jp/submission/425847) |
 | [Stirling Number of the First Kind](https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind) | 2800-3199 | Stirling numbers, FPS | 2026-12-21 | [AC 426321](https://judge.yosupo.jp/submission/426321) |
@@ -197,8 +199,26 @@ Fechas en hora de Bogotá.
 | [Bitwise Xor Convolution](https://judge.yosupo.jp/problem/bitwise_xor_convolution) | 2000-2399 | FWHT | 2026-12-19 | [AC 425665](https://judge.yosupo.jp/submission/425665) |
 | [Convolution](https://judge.yosupo.jp/problem/convolution_mod) | 2000-2399 | NTT | 2026-12-18 | [AC 425555](https://judge.yosupo.jp/submission/425555) · [AC 225699](https://judge.yosupo.jp/submission/225699) · [AC 16889](https://judge.yosupo.jp/submission/16889) |
 | [Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) | 2000-2399 | Sieve | 2026-12-20 | [AC 426067](https://judge.yosupo.jp/submission/426067) |
-| [Determinant of Matrix](https://judge.yosupo.jp/problem/matrix_det) | 2000-2399 | Gaussian elimination | Sin fecha | [AC 17066](https://judge.yosupo.jp/submission/17066) |
+| [Determinant of Matrix](https://judge.yosupo.jp/problem/matrix_det) | 2000-2399 | Gaussian elimination | 2026-12-22 | [AC 426493](https://judge.yosupo.jp/submission/426493) · [AC 17066](https://judge.yosupo.jp/submission/17066) |
 | [Primality Test](https://judge.yosupo.jp/problem/primality_test) | 2000-2399 | Miller-Rabin | 2026-12-20 | [AC 426051](https://judge.yosupo.jp/submission/426051) |
 | [Binomial Coefficient (Prime Mod)](https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod) | 1600-1999 | Modular arithmetic | 2026-12-21 | [AC 426299](https://judge.yosupo.jp/submission/426299) |
 | [Min Plus Convolution (Convex and Convex)](https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex) | 1600-1999 | Convexity | 2026-12-19 | [AC 425707](https://judge.yosupo.jp/submission/425707) |
 | [Montmort Number](https://judge.yosupo.jp/problem/montmort_number_mod) | 1600-1999 | DP | 2026-12-21 | [AC 426209](https://judge.yosupo.jp/submission/426209) |
+| [Bernoulli Number](https://judge.yosupo.jp/problem/bernoulli_number) | Sin rating | Por clasificar | 2026-12-22 | [AC 426562](https://judge.yosupo.jp/submission/426562) |
+| [Characteristic Polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial) | Sin rating | Por clasificar | 2026-12-22 | [AC 426560](https://judge.yosupo.jp/submission/426560) |
+| [Inverse Matrix](https://judge.yosupo.jp/problem/inverse_matrix) | Sin rating | Por clasificar | 2026-12-22 | [AC 426557](https://judge.yosupo.jp/submission/426557) |
+| [Inverse Matrix (Mod 2)](https://judge.yosupo.jp/problem/inverse_matrix_mod_2) | Sin rating | Por clasificar | 2026-12-22 | [AC 426558](https://judge.yosupo.jp/submission/426558) |
+| [Determinant of Matrix (Arbitrary Mod)](https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod) | Sin rating | Por clasificar | 2026-12-22 | [AC 426494](https://judge.yosupo.jp/submission/426494) |
+| [Determinant of Matrix (Mod 2)](https://judge.yosupo.jp/problem/matrix_det_mod_2) | Sin rating | Por clasificar | 2026-12-22 | [AC 426496](https://judge.yosupo.jp/submission/426496) |
+| [Matrix Product](https://judge.yosupo.jp/problem/matrix_product) | Sin rating | Por clasificar | 2026-12-22 | [AC 426469](https://judge.yosupo.jp/submission/426469) |
+| [Matrix Product (Mod 2)](https://judge.yosupo.jp/problem/matrix_product_mod_2) | Sin rating | Por clasificar | 2026-12-22 | [AC 426472](https://judge.yosupo.jp/submission/426472) |
+| [Rank of Matrix](https://judge.yosupo.jp/problem/matrix_rank) | Sin rating | Por clasificar | 2026-12-22 | [AC 426499](https://judge.yosupo.jp/submission/426499) |
+| [Rank of Matrix (Mod 2)](https://judge.yosupo.jp/problem/matrix_rank_mod_2) | Sin rating | Por clasificar | 2026-12-22 | [AC 426504](https://judge.yosupo.jp/submission/426504) |
+| [Pow of Matrix](https://judge.yosupo.jp/problem/pow_of_matrix) | Sin rating | Por clasificar | 2026-12-22 | [AC 426474](https://judge.yosupo.jp/submission/426474) |
+| [System of Linear Equations](https://judge.yosupo.jp/problem/system_of_linear_equations) | Sin rating | Por clasificar | 2026-12-22 | [AC 426526](https://judge.yosupo.jp/submission/426526) |
+
+## Otros
+
+| Problema | Rango estimado | Técnica sugerida | Último AC | Envíos |
+|---|---|---|---|---|
+| [System of Linear Equations (Mod 2)](https://judge.yosupo.jp/problem/system_of_linear_equations_mod_2) | Sin rating | Por clasificar | 2026-12-22 | [AC 426559](https://judge.yosupo.jp/submission/426559) |

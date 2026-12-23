@@ -28,6 +28,8 @@ make check
 
 ## Empezar de nuevo y buscar AC
 
+`make new`, `make reset` y la primera inserción en un archivo vacío incluyen `debug_trace`, `mod_arithmetic`, `hashing`, `pbds` y `rng`. Puedes cambiar la lista `defaults` en `Templates/catalog.json`. Usa `make lazy` o `make tk lazy dsu` para añadir plantillas a main.cpp. Los bloques existentes se conservan y las dependencias se insertan una sola vez.
+
 Guarda los cambios del editor antes de usar `make reset`. Reemplaza el contenido del archivo y conserva una copia en `Work/.backups/`. Si existe `tools/poem.local.txt`, se añade antes de la cabecera base.
 
 | Comando | Resultado |

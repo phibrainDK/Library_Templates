@@ -9,13 +9,12 @@ CXXFLAGS ?= -O2 -std=c++17 -pipe -Wall -Wextra
 FORMAT ?= clang-format
 export P CXX CXXFLAGS FORMAT FMT IN GEN ARGS REF N SEED REPEAT CASE T Q URL SUB
 RUN = python3 "$(ROOT_TK)/Lab/run.py"
-TK = "$(ROOT_TK)/tk"
 
 .PHONY: help run build bench stress lab benches check new reset tk list deps find save sync status clean import-ac yosupo atcoder
 help:
 	@$(RUN) help
 
-run build bench stress lab benches clean:
+run build bench stress lab benches clean status sync yosupo:
 	@$(RUN) $@
 
 check:
@@ -34,22 +33,9 @@ endif
 new reset tk deps list find save:
 	@$(RUN) $@
 
-sync:
-	@$(TK) sync
-
 .PHONY: export-ac
 import-ac atcoder export-ac:
-	@python3 "$(ROOT_TK)/tools/judges.py" $(if $(filter atcoder,$@),--atcoder) $(if $(filter export-ac,$@),--extension) $(if $(DIR),"$(DIR)")
-	@$(TK) sync
-
-yosupo:
-	@python3 "$(ROOT_TK)/tools/yosupo.py"
-	@$(TK) sync
-
-status:
-	@git -C "$(ROOT_TK)" status -sb --untracked-files=normal
-	@git -C "$(ROOT_TK)" log -1 --oneline
-	@git -C "$(ROOT_TK)" rev-list --left-right --count HEAD...origin/main
+	@$(RUN) $@ $(if $(DIR),"$(DIR)")
 
 # Explicit targets also work when the last build left an executable in cwd.
 SOURCES := $(sort $(basename $(notdir $(wildcard *.cpp $(ROOT_TK)/Work/*.cpp))))

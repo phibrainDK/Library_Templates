@@ -1,10 +1,11 @@
 {
+  "defaults": ["debug_trace", "mod_arithmetic", "hashing", "pbds", "rng"],
   "groups": {
     "Estructuras": "lazy seg_beats rollback_dsu fenwick_treap persistent_dynamic_seg rope_persistent trie trie_opt lct",
     "Grafos": "dmst gomory_hu push_relabel mcmf min_cost_b_flow online_bridges extreme_sets_tree md_contraction_tree tree_interval_connectivity dynamic_bipartite_checking biparting_matching_one_custom_weight min_cost_max_flow",
     "Árboles": "centroid_decomposition tree_hash sack_gen sack_light sack_normal",
     "Cadenas": "sa",
-    "Matemáticas": "number_theory dirichlet fft ntt_poly fwht bostan_mori bostan_gaudry_schots subset_convolution multivariate_convolution relaxed_convolution min_plus_convolution",
+    "Matemáticas": "matrix_base matrix_rows matrix_binary matrix matrix_gauss matrix_charpoly matrix_sparse matrix_mod2 matrix_arbitrary matrix_all number_theory dirichlet fft ntt_poly fwht bostan_mori bostan_gaudry_schots subset_convolution multivariate_convolution relaxed_convolution min_plus_convolution",
     "Geometría y DP": "welzl_mec cht_dynamic lichao lichao_rollback lis_in_range unit_monge_mul",
     "Consultas": "mo mo_on_tree",
     "Utilidades": "hashing pbds hash_maps debug_trace mod_arithmetic fast_io rng"
@@ -29,7 +30,16 @@
     "debug_trace": "trace",
     "mod_arithmetic": "mod",
     "fast_io": "io",
-    "pbds": "ordered_set"
+    "pbds": "ordered_set",
+    "matrix": "mat matmul matpow",
+    "matrix_base": "mat_base",
+    "matrix_binary": "mul_mod2",
+    "matrix_gauss": "gauss det rank inverse solve kernel",
+    "matrix_charpoly": "charpoly characteristic_polynomial hessenberg",
+    "matrix_sparse": "det_sparse sparse_matrix_det wiedemann",
+    "matrix_arbitrary": "det_any inverse_any",
+    "matrix_mod2": "mat2 det_mod2 rank_mod2 inverse_mod2 solve_mod2 kernel_mod2",
+    "matrix_all": "mat_all"
   },
   "extra": {},
   "rename": {

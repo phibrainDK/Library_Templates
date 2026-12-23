@@ -80,6 +80,6 @@ function ac(root, [problem, src, submission]) {
     fs.mkdirSync(path.join(sol, url.hostname), {recursive:true})
     fs.copyFileSync(src, path.join(sol, rel), fs.constants.COPYFILE_EXCL)
     save(index, old, old.trimEnd() + '\n' + row)
-    console.log('Guardada Solutions/' + rel)
+    return 'Solutions/' + rel
 }
 module.exports = {sync, ac}
