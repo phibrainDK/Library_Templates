@@ -19,6 +19,7 @@
 | [Vertex Get Range Contour Add on Tree](https://judge.yosupo.jp/problem/vertex_get_range_contour_add_on_tree) | Grafos | Centroid decomposition | 2026-12-18 | [AC 425461](https://judge.yosupo.jp/submission/425461) |
 | [Bell Number](https://judge.yosupo.jp/problem/bell_number) | Matemáticas | FPS, Generating functions | 2026-12-21 | [AC 426226](https://judge.yosupo.jp/submission/426226) |
 | [Binomial Coefficient](https://judge.yosupo.jp/problem/binomial_coefficient) | Matemáticas | Binomial coefficients, CRT | 2026-12-21 | [AC 426347](https://judge.yosupo.jp/submission/426347) |
+| [Characteristic Polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial) | Matemáticas | Hessenberg reduction, Polynomial DP | 2026-12-22 | [AC 426560](https://judge.yosupo.jp/submission/426560) |
 | [Composition of Formal Power Series](https://judge.yosupo.jp/problem/composition_of_formal_power_series) | Matemáticas | FPS composition | 2026-12-19 | [AC 425755](https://judge.yosupo.jp/submission/425755) |
 | [Convolution (Mod 2^64)](https://judge.yosupo.jp/problem/convolution_mod_2_64) | Matemáticas | NTT | 2026-12-19 | [AC 425649](https://judge.yosupo.jp/submission/425649) |
 | [Convolution (Large)](https://judge.yosupo.jp/problem/convolution_mod_large) | Matemáticas | NTT | 2026-12-19 | [AC 425643](https://judge.yosupo.jp/submission/425643) · [AC 425642](https://judge.yosupo.jp/submission/425642) |

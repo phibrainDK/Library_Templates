@@ -150,7 +150,7 @@
   "subset_convolution": "math",
   "sum_of_totient_function": "math",
   "system_of_linear_equations": "math",
-  "system_of_linear_equations_mod_2": "other",
+  "system_of_linear_equations_mod_2": "math",
   "tree_diameter": "graph",
   "tree_path_composite_sum": "graph",
   "two_edge_connected_components": "graph",

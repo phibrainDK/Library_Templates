@@ -27,5 +27,10 @@
 | [Bitwise Xor Convolution](https://judge.yosupo.jp/problem/bitwise_xor_convolution) | Matemáticas | FWHT | 2026-12-19 | [AC 425665](https://judge.yosupo.jp/submission/425665) |
 | [Convolution](https://judge.yosupo.jp/problem/convolution_mod) | Matemáticas | NTT | 2026-12-18 | [AC 425555](https://judge.yosupo.jp/submission/425555) · [AC 225699](https://judge.yosupo.jp/submission/225699) · [AC 16889](https://judge.yosupo.jp/submission/16889) |
 | [Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) | Matemáticas | Sieve | 2026-12-20 | [AC 426067](https://judge.yosupo.jp/submission/426067) |
+| [Inverse Matrix](https://judge.yosupo.jp/problem/inverse_matrix) | Matemáticas | Gauss-Jordan | 2026-12-22 | [AC 426557](https://judge.yosupo.jp/submission/426557) |
 | [Determinant of Matrix](https://judge.yosupo.jp/problem/matrix_det) | Matemáticas | Gaussian elimination | 2026-12-22 | [AC 426493](https://judge.yosupo.jp/submission/426493) · [AC 17066](https://judge.yosupo.jp/submission/17066) |
+| [Determinant of Matrix (Mod 2)](https://judge.yosupo.jp/problem/matrix_det_mod_2) | Matemáticas | Gaussian elimination, Bitsets | 2026-12-22 | [AC 426496](https://judge.yosupo.jp/submission/426496) |
+| [Matrix Product (Mod 2)](https://judge.yosupo.jp/problem/matrix_product_mod_2) | Matemáticas | Bit packing, XOR | 2026-12-22 | [AC 426472](https://judge.yosupo.jp/submission/426472) |
+| [Rank of Matrix](https://judge.yosupo.jp/problem/matrix_rank) | Matemáticas | Gaussian elimination | 2026-12-22 | [AC 426499](https://judge.yosupo.jp/submission/426499) |
+| [Rank of Matrix (Mod 2)](https://judge.yosupo.jp/problem/matrix_rank_mod_2) | Matemáticas | Gaussian elimination, Bitsets | 2026-12-22 | [AC 426504](https://judge.yosupo.jp/submission/426504) |
 | [Primality Test](https://judge.yosupo.jp/problem/primality_test) | Matemáticas | Miller-Rabin | 2026-12-20 | [AC 426051](https://judge.yosupo.jp/submission/426051) |

@@ -21,5 +21,7 @@
 | [Rooted Tree Isomorphism Classification](https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification) | Grafos | Tree hashing | 2026-12-15 | [AC 424650](https://judge.yosupo.jp/submission/424650) |
 | [Strongly Connected Components](https://judge.yosupo.jp/problem/scc) | Grafos | SCC | 2025-07-27 | [AC 303392](https://judge.yosupo.jp/submission/303392) |
 | [Binomial Coefficient (Prime Mod)](https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod) | Matemáticas | Modular arithmetic | 2026-12-21 | [AC 426299](https://judge.yosupo.jp/submission/426299) |
+| [Matrix Product](https://judge.yosupo.jp/problem/matrix_product) | Matemáticas | Matrix multiplication, Blocking | 2026-12-22 | [AC 426469](https://judge.yosupo.jp/submission/426469) |
 | [Min Plus Convolution (Convex and Convex)](https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex) | Matemáticas | Convexity | 2026-12-19 | [AC 425707](https://judge.yosupo.jp/submission/425707) |
 | [Montmort Number](https://judge.yosupo.jp/problem/montmort_number_mod) | Matemáticas | DP | 2026-12-21 | [AC 426209](https://judge.yosupo.jp/submission/426209) |
+| [Pow of Matrix](https://judge.yosupo.jp/problem/pow_of_matrix) | Matemáticas | Matrix exponentiation | 2026-12-22 | [AC 426474](https://judge.yosupo.jp/submission/426474) |

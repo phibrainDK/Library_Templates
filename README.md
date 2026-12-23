@@ -57,6 +57,39 @@ En [Codeforces](Solutions/Codeforces/), cada carpeta corresponde al rating del p
 
 [CodeChef](Solutions/CodeChef/) agrupa las soluciones en intervalos de 100 puntos. Usa `make find CodeChef 1500` para consultar el intervalo 1500–1599 o `make find INCMEX` para buscar por código. El índice usa los metadatos locales de `Lab/local/chef-meta.json`.
 
+### Cómo asignar y actualizar la dificultad
+
+Los valores de distintos jueces pueden representar esfuerzos distintos. Compara primero problemas del mismo juez. El rating corresponde al problema y se conserva para todos sus AC.
+
+| Juez | Origen y cálculo | Cómo actualizar desde la raíz de Library_Templates |
+|---|---|---|
+| Codeforces | Rating exacto de `problem.rating` en el historial. Solo AC individuales con rating ≥ 2000. | Actualiza los JSON de `../review` y ejecuta `node tools/import-cf.cjs`. |
+| AtCoder | Estimación de AtCoder Problems. Para valores brutos d menores de 400 se usa 400 × exp(d/400 − 1). Se redondea al entero más cercano y se agrupa de 400 en 400. | `make atcoder` actualiza el historial y el modelo. Si falta la estimación, se conserva «Sin rating». |
+| CodeChef | Dificultad positiva del catálogo de práctica, en grupos de 100. Sin dato positivo queda «Sin rating». | Actualiza `Lab/local/chef-ac.json` y `Lab/local/chef-meta.json` y ejecuta `make import-ac`. |
+| SPOJ | Estimación personal por técnica, complejidad y dificultad de implementación. Intervalos de 400. | Importa el historial con `make import-ac`, edita [spoj-levels.txt](tools/spoj-levels.txt) y repite la importación. |
+| Yosupo | Estimación personal del esfuerzo de resolver desde cero. Intervalos de 400 desde 800, con un último grupo de 3200 o más. | Ejecuta `make yosupo`, completa [yosupo-levels.txt](tools/yosupo-levels.txt) y revisa [las categorías](tools/yosupo-categories.json). |
+
+#### Criterio para Yosupo y SPOJ
+
+1. Revisa el enunciado, los límites y la técnica del AC. Estima el trabajo de deducir e implementar una solución eficiente sin copiar una plantilla. El número de envíos y la longitud del código no determinan la dificultad.
+2. Busca dos problemas cercanos del mismo juez con `make find Yosupo Gaussian` o `make find SPOJ HLD`. Usa el mismo tramo si exigen un esfuerzo similar. Sube de tramo cuando la variante requiera otra idea, una optimización esencial o un manejo más difícil de casos límite.
+3. Registra cada identificador una sola vez con el formato `límite_inferior técnica: id1 id2`. Usa el identificador de la URL de Yosupo o el código de SPOJ. Conserva la capitalización.
+
+Ejemplos de la actualización de Yosupo de diciembre de 2026
+
+| Rango | Referencia y motivo |
+|---|---|
+| 1600–1999 | Producto y potencia de matrices combinan multiplicación por bloques y exponenciación binaria. |
+| 2000–2399 | Rango, determinante e inversa en un cuerpo exigen elegir pivotes y controlar la singularidad. El determinante ya servía de referencia en este tramo. |
+| 2400–2799 | Resolver un sistema exige devolver una solución particular y una base del núcleo. Un determinante con módulo compuesto requiere tratar pivotes sin inverso. Los números de Bernoulli usan la inversión de una serie formal. |
+| 2800–3199 | El polinomio característico combina una reducción por semejanza a Hessenberg con una recurrencia de polinomios. |
+
+#### Antes de cada publicación
+
+1. Actualiza solo los jueces con historial nuevo. Revisa «Sin rating» en Yosupo y SPOJ y clasifica los nuevos AC con evidencia suficiente. Documenta las dudas pendientes.
+2. Tras editar niveles de Yosupo, regenera con `python3 tools/yosupo.py --offline` usando la caché de la última descarga. Si cambia el rango, mueve las fuentes locales al nuevo directorio del problema sin sobrescribir archivos. Verifica el recuento de fuentes y retira únicamente los índices de rangos que hayan quedado vacíos.
+3. Ejecuta `make sync` y `make check`. Compara los totales de problemas y AC con la importación, comprueba que se conservan los enlaces anteriores y revisa `git diff --cached --check` tras preparar los cambios. En `Solutions/` publica solo los índices Markdown. Las fuentes, exportaciones y cachés quedan en local.
+
 ### Copias locales de AtCoder y SPOJ
 
 1. Usa `make atcoder` para obtener el historial de phibrain. Para SPOJ guarda el historial en texto plano en `../spoj.txt`, junto a la carpeta del repositorio.

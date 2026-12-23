@@ -14,6 +14,8 @@
 1600 LCA: jump_on_tree lca
 1600 SCC: scc
 1600 Modular arithmetic: binomial_coefficient_prime_mod
+1600 Matrix multiplication, Blocking: matrix_product
+1600 Matrix exponentiation: pow_of_matrix
 1600 DP: montmort_number_mod number_of_subsequences
 1600 Order statistics: ordered_set
 1600 Segment tree: point_set_range_composite
@@ -28,7 +30,10 @@
 2000 Two stacks: queue_operate_all_composite
 2000 Sieve: enumerate_primes
 2000 Sparse graphs: enumerate_triangles
-2000 Gaussian elimination: matrix_det
+2000 Gaussian elimination: matrix_det matrix_rank
+2000 Gauss-Jordan: inverse_matrix
+2000 Bit packing, XOR: matrix_product_mod_2
+2000 Gaussian elimination, Bitsets: matrix_det_mod_2 matrix_rank_mod_2
 2000 Persistent structures: persistent_queue persistent_unionfind
 2000 Lazy propagation: range_affine_point_get range_affine_range_sum
 2000 Range queries: point_set_range_frequency range_kth_smallest static_range_count_distinct
@@ -50,6 +55,11 @@
 2400 Implicit tree, Lazy propagation: dynamic_sequence_range_affine_range_sum
 2400 Pollard Rho: factorize
 2400 Berlekamp-Massey: find_linear_recurrence
+2400 Gauss-Jordan, Bitsets: inverse_matrix_mod_2
+2400 Gaussian elimination, Null space: system_of_linear_equations
+2400 Gaussian elimination, Null space, Bitsets: system_of_linear_equations_mod_2
+2400 Euclidean elimination, Composite modulus: matrix_det_arbitrary_mod
+2400 Bernoulli numbers, FPS inversion: bernoulli_number
 2400 Multiplicative transforms: gcd_convolution lcm_convolution
 2400 FPS, Newton iteration: inv_of_formal_power_series log_of_formal_power_series
 2400 Sparse FPS: exp_of_formal_power_series_sparse inv_of_formal_power_series_sparse log_of_formal_power_series_sparse pow_of_formal_power_series_sparse
@@ -90,6 +100,7 @@
 2800 Segment tree beats: range_chmin_chmax_add_range_sum
 2800 Range parallel DSU: range_parallel_unionfind
 2800 Sparse determinant: sparse_matrix_det
+2800 Hessenberg reduction, Polynomial DP: characteristic_polynomial
 2800 FPS square root: sqrt_of_formal_power_series sqrt_of_formal_power_series_sparse
 2800 Graph ordering: st_numbering
 2800 Offline 2D queries: static_rectangle_add_rectangle_sum
